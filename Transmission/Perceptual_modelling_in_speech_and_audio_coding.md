@@ -4,13 +4,13 @@
 Humans are usually the intended recipients of speech signals in
 telecommunication, such that the quality of a transmission should be
 measured in terms of how good a human listener would judge its quality.
-*Perceptual models* refer to methods which try to approximate or predict
+*{term}`Perceptual models <Perceptual model>`* refer to methods which try to approximate or predict
 the judgement of auditory quality perceived by human listeners. In
 coding applications we can thus define perceptual models as *evaluation
 models*, with which we approximate the perceptual effect of distortions.
 
 An another type of models which are frequently used in speech coding are
-*source models*, which describe the inherent characteristics of the
+*{term}`source models <Source model>`*, which describe the inherent characteristics of the
 source, which is the speech signal. You can think of a source model as
 for example 1) physical models, which describe the physiological
 processes which cause speech sounds or 2) the probability distribution
@@ -20,7 +20,7 @@ reality. In contrast, perceptual models are applied when *we
 subjectively observe* the signal, to evaluate properties of the signal.
 
 In speech and audio coding applications, practically all distortions
-caused by the algorithms are due to quantization of the signal. The
+caused by the algorithms are due to {term}`quantization` of the signal. The
 objective of perceptual modelling is then to choose the quantization
 accuracy such that the perceptually degrading effect of quantization is
 minimized. Roughly speaking, this means that those signal components
@@ -40,19 +40,19 @@ effect is reduced the further away we are in frequency.
 
 In practice, frequency masking models are similar to spectral (energy)
 envelopes. That is, the shape of the frequency masking model is similar
-to the spectral envelope, but a smoothed and less pronounced version
+to the {term}`spectral envelope`, but a smoothed and less pronounced version
 thereof. More accurate versions of the model can be generated based on
 [psychoacoustic](https://en.wikipedia.org/wiki/Psychoacoustics) theory.
 
 Frequency masking models are used in two ways:
 
--   In frequency-domain codecs, where a frequency-domain representation
+-   In frequency-domain {term}`codecs <Codec>`, where a frequency-domain representation
     of the signal is quantized, we choose the quantization accuracy in
     different regions of the spectrum based on a perceptual model.
     Typically high-energy regions are quantized with less accuracy than
     low-energy regions.
--   In time-domain codecs such as CELP, we typically use a
-    analysis-by-synthesis loop, where different quantized versions are
+-   In time-domain codecs such as {term}`CELP <Code-excited linear prediction (CELP)>`, we typically use a
+    {term}`analysis-by-synthesis` loop, where different quantized versions are
     synthesized and the error between original and quantized signal is
     determined with perceptual weighting. The weighting is here based on
     a frequency masking model. Out of the different possible
@@ -79,7 +79,7 @@ interpretations:
     [Bark](https://en.wikipedia.org/wiki/Bark_scale) and
     [ERB](https://en.wikipedia.org/wiki/Equivalent_rectangular_bandwidth)
     scales.
--   The distance between pitches are perceived differently depending on
+-   The distance between {term}`pitches <Pitch>` are perceived differently depending on
     their frequencies. In short, a perceptually small step in pitch
     (measured in frequencies) is much larger at higher frequencies than
     at low frequencies. This aspect of perception can be approximated

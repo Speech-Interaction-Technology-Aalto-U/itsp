@@ -13,7 +13,7 @@ interpret *x* as the displacement of a pendulum.
 Since the amplitude of an oscillating signal varies through the period
 of the oscillation, it does not usually make sense to estimate the
 instantaneous energy, but only averaged over some [window](#content:Windowing).
-Observe however that the windowing function reduces the average energy
+Observe however that the {term}`windowing function <Window>` reduces the average energy
 (it multiplies the signal by a quantity smaller than unity), which
 introduces a bias that should be corrected if an estimate of the
 absolute energy is required. Usually, however, the bias is consistent
@@ -27,12 +27,12 @@ Typical alternative energy estimates:
     to 2000 Hz and so one for 1 kHz bands. Observe that the bands should
     be wide enough that they have a "large" number  of frequency
     components within them such that the variance can be estimated. Such
-    a representation is equivalent with an spectral envelope model of
+    a representation is equivalent with an {term}`spectral envelope` model of
     the signal.
 -   In a time-frequency representation, the energy of a single frequency
     component can be estimated over time. That is, we can take the
     average energy of a frequency component over several subsequent
-    frames or windows.
+    {term}`frames <Frame>` or windows.
 
 Observe that since both of these representations are calculated from
 windowed signals, they will be similarly biased as the window itself.

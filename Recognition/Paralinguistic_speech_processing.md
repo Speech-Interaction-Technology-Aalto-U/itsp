@@ -44,9 +44,9 @@ brain's motor system (e.g., Parkinson's disease) may impact fluidity and
 clarity of speech production, and the symptoms will become more
 pronounced as the disease progresses. As for articulatory changes,
 stress and emotional distress can cause increased tension in the muscles
-of the larynx, which can result in tightening of the vocal folds and
-therefore also causes increases in the fundamental frequency of speech.
-Changes in the physical characteristics of the vocal tract may result
+of the larynx, which can result in tightening of the {term}`vocal folds` and
+therefore also causes increases in the {term}`fundamental frequency <Fundamental frequency (F0)>` of speech.
+Changes in the physical characteristics of the {term}`vocal tract` may result
 from, e.g., having a cold. In this case, mucus on tract surfaces may
 affect resonance and damping characteristics of the vocal tract. In
 addition, the mucus may prevent full closing of the velum, causing
@@ -54,7 +54,7 @@ nasalized speech often associated with a severe cold. The speaker may
 also speak differently due to cognitive fatigue and throat soreness due
 to the cold. Aging will also change the characteristics of the speech
 production apparatus, not only in childhood but also in later years of
-life. These changes are driven by physiological changes in the glottis
+life. These changes are driven by physiological changes in the {term}`glottis`
 and in the vocal tract, where growth of the vocal tract length in early
 childhood has an especially pronounced effect. The voice change in
 puberty is also an example of quick growth of the larynx and vocal
@@ -67,7 +67,7 @@ related to communication. This is because speech has co-evolved with the
 development of other social skills in humans over thousands of years.
 Speech (and gestures) can thefore play different types of social
 coordinative roles beyond the literal linguistic message transmitted.
-For instance, prosody, and speaking style in general, can reflect
+For instance, {term}`prosody`, and speaking style in general, can reflect
 different social roles such as submissiveness, arrogance, or authority
 in different interactions. Attitudes and emotions showing up in speech
 can also be considered as communicative signals facilitating social
@@ -122,7 +122,7 @@ have to be real-time). For instance, quickly changing characteristics
 such as emotional state should be analyzed from relatively short speech
 recordings where the factor of interest can be assumed to be stable. For
 example, recognition of speaker's emotional state during a single
-utterance is a widely adopted approach in speech emotion recognition. In
+{term}`utterance` is a widely adopted approach in speech emotion recognition. In
 contrast, analysis of speaker health (e.g., COVID-19 symptoms) from just
 one utterance is likely to be inaccurate, but speaker-dependent data
 collection and analysis across longer stretches of speech will likely
@@ -190,7 +190,7 @@ a fixed-dimensional feature representation of the signal even if the
 duration of the input waveform varies from case to case. This can be
 achieved by a two-step process: **1)** first extracting regular
 frame-level features (e.g., spectral features such as FFT) with high
-temporal resolution (e.g., one frame every 10-ms), sometimes referred to
+temporal resolution (e.g., one {term}`frame` every 10-ms), sometimes referred to
 as low-level descriptors (LLDs), and then **2)** calculating statistical
 parameters ("functionals") of each of the features across all the
 time-frames (illustrated in Fig. 2). Typical functionals of LLDs
@@ -198,8 +198,8 @@ include, e.g., *min, max, mean, variance, skewness,* and *kurtosis*, but
 they can also be measures, such as centroids, percentiles, or different
 types of means. In order to acquire a more complete picture of the
 signal dynamics, first- and second-order time-derivatives of the
-frame-level features ("deltas" and "delta-deltas") are often included in
-the feature set before calculating the functionals. In neural networks,
+frame-level features ("{term}`deltas <Deltas and delta-deltas>`" and "delta-deltas") are often included in
+the feature set before calculating the functionals. In {term}`neural networks <Neural network>`,
 a varying-length signal can also be represented by a fixed-dimensional
 embedding extracted from the input waveform, such as taking the output
 of an LSTM-layer. Once the input signals are represented by
@@ -286,7 +286,7 @@ prior task-related knowledge could be incorporated into digital signal
 processing (DSP) steps used to extract some initial features, but the
 feature extraction algorithm would be implemented together with the rest
 of the network as one differentiable computational graph (e.g., using a
-framework such as TensorFlow). This would allow error backpropagation
+framework such as TensorFlow). This would allow error {term}`backpropagation`
 through the entire pipeline from classification decisions to the feature
 extractor, thereby enabling task-optimized adaptation of the feature
 extraction or pre-processing steps. As an example, Discrete Fourier
@@ -355,7 +355,7 @@ access to data from voluntary human participants. Commercial interests
 to data ownership are also often unavoidable.
 
 In total, this means that data is often a limiting factor in system
-performance, and therefore deep neural networks have still not become
+performance, and therefore {term}`deep neural networks <Deep neural network (DNN)>` have still not become
 the only off-the-shelf-solution for many PSP problems. Efforts for more
 flexible (but ethical) data sharing and pooling is therefore an
 important challenge for future research. More powerful technical

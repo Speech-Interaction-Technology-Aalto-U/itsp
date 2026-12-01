@@ -22,8 +22,7 @@ good reasons to use objective instead of subjective evaluation:
     time-consuming and requires infrastructure. Objective evaluation is
     performed on a computer, such that you can generally test a large
     number of sound samples in a short time.
--   *Subjective evaluation is noisy*; even with a large number of expert
-    listeners, it is generally difficult to get exactly the same result
+-   *Subjective evaluation is noisy*; even with a large number of {term}`expert listeners <Expert listener>`, it is generally difficult to get exactly the same result
     in two consecutive tests. Objective evaluation always gives the same
     rating for the same input, such that testing is consistent and
     reliable. This is especially important for scientific
@@ -42,15 +41,15 @@ Some of the most frequently used objective measures include:
     of narrow-band telephone networks and speech
     codecs](https://www.itu.int/rec/T-REC-P.862/en) (2001) {cite}`rix2001perceptual`. It is thus
     an evaluation method designed explicitly for telecommunications
-    applications. It estimates the mean score of a P.800 ACR test.  
+    applications. It estimates the mean score of a P.800 {term}`ACR <Absolute category rating (ACR)>` test.  
     PESQ accepts only narrow-band input and is *not directly applicable*
     on other bandwidths. The degradation types whose effect PESQ can
     reliably predict are  
-    -   Speech input levels to a codec
+    -   Speech input levels to a {term}`codec`
 
     -   Transmission channel errors
 
-    -   Packet loss and packet loss concealment with CELP codecs
+    -   Packet loss and packet loss concealment with {term}`CELP <Code-excited linear prediction (CELP)>` codecs
 
     -   Bit rates if a codec has more than one bit-rate mode
 
@@ -66,7 +65,7 @@ Some of the most frequently used objective measures include:
 
     Observe that distortions other than those listed above can provide
     unreliable results. An important missing feature is distortions
-    caused by spectral processing, such as musical noise. Specifically,
+    caused by spectral processing, such as {term}`musical noise`. Specifically,
     for example, using PESQ to evaluate [speech
     enhancement](#content:enhancement) methods based on processing in the
     [STFT](#stft) domain, *can give unreliable
@@ -133,7 +132,7 @@ Some examples of such performance criteria include:
     D_{SNR} = \frac{ \sum_{k=0}^{N-1} |X_k|^2 }{ \sum_{k=0}^{N-1} |X_k - \hat X_k|^2 }.
     $$
     
-    Typically, SNR is presented in units of decibel, obtained by $10\log_{10} D_{SNR}$. The motivation of the SNR is that it reflects the distorted proportion of energy. By using a ratio, we thus normalize the error to reflect *accuracy*, rather than error energy.
+    Typically, SNR is presented in units of {term}`decibel <Decibel (dB)>`, obtained by $10\log_{10} D_{SNR}$. The motivation of the SNR is that it reflects the distorted proportion of energy. By using a ratio, we thus normalize the error to reflect *accuracy*, rather than error energy.
 -   *Perceptual signal-to-noise ratio (pSNR)* measures SNR in a
     perceptually motivated domain. Essentially, distortions are weighted
     such that they approximately correspond to human perception. This is
@@ -175,7 +174,7 @@ Some examples of such performance criteria include:
     varied, and when performance for each threshold value is measured in
     terms of [precision and
     recall](https://en.wikipedia.org/wiki/Precision_and_recall). For
-    instance, the performance of speaker verification systems is often
+    instance, the performance of {term}`speaker verification` systems is often
     evaluated using such metrics. 
     
 - The [log-spectral distance](https://en.wikipedia.org/wiki/Log-spectral_distance) or log-spectral distortion (LSD) measures spectral error of the log-magnitude spectrum $10\log_{10} P(\omega)$, where $P(\omega)=|X(\omega)|^2$ is the power (energy) of the clean signal spectrum $X(\omega)$. The LSD is then defined using the corrupted spectrum $\hat P(\omega)$ as

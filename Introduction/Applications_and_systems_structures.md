@@ -25,11 +25,11 @@ Speech processing is used in, for example;
     [TomTom](https://en.wikipedia.org/wiki/TomTom) and
     [Garmin](https://en.wikipedia.org/wiki/Garmin)
 -   Automated telephone services (like the helpdesk of an airline)
--   Automated transcription
+-   Automated {term}`transcription`
     -   Youtube subtitles
     -   Recorded notes from doctors
 -   Microphones and microphone systems
-    -   Headsets, with or without noise attenuation, with or without
+    -   Headsets, with or without {term}`noise attenuation`, with or without
         active noise canceling
     -   Stage microphones (related to audio processing)
 -   Studio recording systems (related to audio processing)  
@@ -41,9 +41,9 @@ Speech processing is used in, for example;
     -   Automated e-book readers
     -   User-interfaces for the blind and the handicapped
 -   Less common applications  
-    -   Access control and fraud detection with speaker identification
+    -   Access control and fraud detection with {term}`speaker identification`
         and verification
-    -   Anonymization and obfuscation (e.g. witness protection) of
+    -   {term}`Anonymization` and obfuscation (e.g. witness protection) of
         speech signals
     -   Speech synthesizers for disabled people (e.g. Stephen Hawking)
     -   Medical analysis of speech signals (e.g.
@@ -102,7 +102,7 @@ The decoder at the receiving side, reverses the steps by decompression
 and dequantization.
 
 Pre-processing operations would typically include noise attenuation and
-voice activity detection (see below).
+{term}`voice activity detection <Voice activity detection (VAD)>` (see below).
 
 ![struct1](attachments/165138696.png)
 
@@ -131,7 +131,7 @@ estimate of the label.
 In many cases, information extraction can also be implemented as a
 signal processing task, where we use prior knowledge of the signal to
 devise our algorithm. For example, for estimating the [fundamental
-frequency](#content:f0) (pitch) of a speech signal, we can
+frequency](#content:f0) ({term}`pitch`) of a speech signal, we can
 readily use our knowledge to devise efficient algorithms. Such
 algorithms are usually an order of magnitude simpler than machine
 learning methods, but if the task is complicated, then the accuracy of the
@@ -216,7 +216,7 @@ identifying that word, it starts the main process.
 ### Speech enhancement
 
 We can try to remove the detrimental effect of background noises and
-room echoes with speech enhancement methods. Imagine for example how
+room echoes with {term}`speech enhancement` methods. Imagine for example how
 difficult it is to understand someone on the phone, when the remote
 speaker is standing on a busy street loud cars driving by. With noise
 attenuation we can reduce such noises to make speech more pleasant to

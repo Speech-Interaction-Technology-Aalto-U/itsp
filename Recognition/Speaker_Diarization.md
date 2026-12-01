@@ -84,7 +84,7 @@ Bottom-Up and Top-down approaches to clustering
 This section describes some of the state-of-the-art speaker diarization
 systems.
 
-HMM/GMM based speaker diarization system: Each speaker is represented by
+{term}`HMM <Hidden Markov model (HMM)>`/GMM based speaker diarization system: Each speaker is represented by
 a state of an HMM and the state emission probabilities are modeled using
 GMMs. The initial clustering is performed initially by partitioning the
 audio signal equally which generates a set of segments { $ s_i $ }.
@@ -127,11 +127,11 @@ speaker diarization system stops and outputs the hypothesis.
 Factor analysis techniques: Factor analysis techniques which are the
 state of the art in speaker recognition have recently been successfully
 used in speaker diarization. The speech clusters are first represented
-by i-vectors and the successive clustering stages are performed based on
+by {term}`i-vectors <i-vector>` and the successive clustering stages are performed based on
 i-vector modeling. The use of factor analysis technique to model speech
 segments reduces the dimension of the feature vector by retaining most
 of the relevant information. Once the speech clusters are represented by
-i-vectors, cosine-distance and PLDA scoring techniques can be applied to
+i-vectors, cosine-distance and {term}`PLDA <Probabilistic linear discriminant analysis (PLDA)>` scoring techniques can be applied to
 decide if two clusters belong to the same or different speaker(s). 
 
 Deep learning approaches: Speaker diarization is crucial for many speech
@@ -139,7 +139,7 @@ technologies in the presence of multiple speakers, but most of the
 current methods that employ i-vector clustering for short segments of
 speech are potentially too cumbersome and costly for the front-end role.
 Thus, it has been proposed by Daniel Povey an alternative approach for
-learning representations via deep neural networks to remove the i-vector
+learning representations via {term}`deep neural networks <Deep neural network (DNN)>` to remove the i-vector
 extraction process from the pipeline entirely. The proposed architecture
 simultaneously learns a fixed-dimensional embedding for acoustic
 segments of variable length and a scoring function for measuring the

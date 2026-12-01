@@ -132,7 +132,7 @@ In other words, the representations are scalars, vectors, or matrices
 that are somehow causally related to the inputs of the system. Behavior
 of these representations can then be correlated and compared with
 theoretical concepts regarding the phenomenon of interest (e.g.,
-comparing selectivity of neural layer activations towards known phoneme
+comparing selectivity of neural layer activations towards known {term}`phoneme`
 categories in the acoustic input to the model; see, e.g., {cite:t}`nagamine2015exploring`) or comparing the overall model behavior to human behavior
 with similar input (e.g., {cite:t}`rasanen2015joint`). As long as the models
 are able to explain the data or phenomena of interest, the *models are a
@@ -248,7 +248,7 @@ process, or, e.g., on how the speech perception is affected by noise in
 native and non-native listeners. Since word recognition is essentially a
 temporal process, particular attention is typically paid to the
 evolution of the recognition process as a function of time (or
-proportion of input word or utterance perceived).  
+proportion of input word or {term}`utterance` perceived).  
     For an overview, see {cite:t}`weber2012models`. For some examples
 of models, see {cite:t}`mcclelland1986trace,magnuson2020earshot,norris1994shortlist`.
 
@@ -259,7 +259,7 @@ speech production skills. Typical speech production models involve an
 articulatory [speech synthesizer](Speech_Synthesis.md)—an algorithm capable
 of producing audible speech signals by modeling the physical
 characteristics of the vocal apparatus—and some type of motor control
-algorithms that are responsible for phonation and articulator movements.
+algorithms that are responsible for {term}`phonation` and articulator movements.
 Sometimes hearing system is simulated as well. These models have various
 uses from general understanding of the articulatory basis of speech to
 understanding speech pathologies, articulatory learning in childhood or

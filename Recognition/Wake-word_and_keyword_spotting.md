@@ -43,7 +43,7 @@ Adapted from {cite:p}`zhang2017hello`
 
 In other words, keyword and wake-word spotters have a small set of
 accepted keywords, which are hard-coded into the software. If we have
-*N* possible keywords, then the neural network has *N* outputs
+*N* possible keywords, then the {term}`neural network` has *N* outputs
 corresponding to the probability that the input is each of those
 keywords. The output is then thresholded such that that keyword is
 chosen which has the largest probability.
@@ -52,15 +52,14 @@ chosen which has the largest probability.
 
 The choice of structure for the neural network is highly dependent on
 the device constraints as well as the objective, operating environment
-and context of the application. Usually the structure is a deep neural
-network featuring some recurrent, convolutional and long-short term
-memory (LSTM) components.
+and context of the application. Usually the structure is a {term}`deep neural network <Deep neural network (DNN)>` featuring some recurrent, convolutional and long-short term
+memory ({term}`LSTM <Long short-term memory (LSTM)>`) components.
 
 
 
 A central challenge in training keyword spotting algorithms is finding
 and choosing training data. To get good quality, you would typically
-need several tens of thousands of utterances of the keywords, spoken by
+need several tens of thousands of {term}`utterances <Utterance>` of the keywords, spoken by
 a large range of different speakers and in different environments. For
 example the ["Speech Commands Dataset" by
 Google](https://ai.googleblog.com/2017/08/launching-speech-commands-dataset.html)

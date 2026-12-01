@@ -9,8 +9,7 @@ have reverberation. Such effects distort the desired speech signal such
 that the receiving end, the desired speech sounds less pleasant,
 requires more effort to understand or at the worst case, it becomes less
 intelligible. *Speech enhancement* refers to methods which try to reduce
-such distortions, to make speech sounds more pleasant, reduce listening
-effort and improve intelligibility.
+such distortions, to make speech sounds more pleasant, reduce {term}`listening effort` and improve {term}`intelligibility`.
 
 The most prominent categories of speech enhancement are:
 
@@ -20,7 +19,7 @@ The most prominent categories of speech enhancement are:
     used when the sound played from a loudspeaker is picked up by a
     microphone distorting the desired signal.
 3.  [Bandwidth extensions](Enhancement/Bandwidth_extension_BWE.ipynb) refers to methods
-    which convert a signal at a lower sampling rate to a higher sampling
+    which convert a signal at a lower {term}`sampling rate` to a higher sampling
     rate and fills the missing range of the spectrum with some plausible
     content.
 4.  *Dereverberation* refers to methods which attenuate the effect of room
@@ -47,7 +46,7 @@ the speaker will usually contain background noises and effect of
 reverberation. For development of methods, it is therefore often
 difficult to obtain data which would accurately correspond to a
 realistic situation. In any case, a typical objective would be to
-improve the signal to noise ratio (with or without perceptual weighting)
+improve the {term}`signal to noise ratio <Signal-to-noise ratio (SNR)>` (with or without perceptual weighting)
 as much as possible.
 
 A more challenging scenario is when two or more persons are speaking in

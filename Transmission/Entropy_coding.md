@@ -12,13 +12,13 @@ similar as possible to the original, but not necessarily exactly the
 same. In speech and audio, coding usually refers to lossy coding. The
 objective is to compress the coded signal such that it remains
 perceptually indistinguishable from the original or such that the
-perceptual effect of quantization is minimized. Such coding is known as
+perceptual effect of {term}`quantization` is minimized. Such coding is known as
 *[perceptual coding](Perceptual_modelling_in_speech_and_audio_coding)*.
 Often, perceptual coding is performed in two steps; 1) quantization of
 the signal such that the perceptually degrading effect of quantization
 is minimized and 2) lossless coding of the quantized signal. In this
 sense, even if lossless and lossy coding are clearly different methods,
-a lossless coding module is often included also in lossy codecs.
+a lossless coding module is often included also in lossy {term}`codecs <Codec>`.
 
 ```{sidebar} Naïve coding
 A naive encoding of a set of numbers, with 2 bits per symbol.
@@ -73,7 +73,7 @@ that this encoding is sub-optimal.
 
 Note that there are immediate parallels with *[vector quantization
 (VQ)](#content:vq)* though the two methods are not the same.
-In short, vector quantization is lossy coding, which finds the best
+In short, {term}`vector quantization <Vector quantization (VQ)>` is lossy coding, which finds the best
 quantization with a given set of symbols, whereas vector coding is
 lossless coding of vectors of symbols.
 
@@ -276,7 +276,7 @@ A few additional points:
 
 In the examples above, we used a table to list the probabilities of each
 symbol. That leads to a rigid system, which cannot adapt to changes in
-the signal. If we want to, for example, use a perceptual model to choose
+the signal. If we want to, for example, use a {term}`perceptual model` to choose
 the quantization accuracy of different samples, we need the ability to
 adapt quantization bin widths and consequently, to adapt the
 probabilities of each quantization bin. A simple approach is to model
@@ -328,7 +328,7 @@ well, as long as the number of non-zeros is small.
 Such encoding algorithms are known as *algebraic coding*, where we use
 an algebraic rule or explicit algorithms to encode strings. This is one
 type of vector coding, since it encodes jointly a string of symbols.
-Usually algebraic coding is fixed bitrate coding, since the number of
+Usually algebraic coding is fixed {term}`bitrate` coding, since the number of
 bits is decided in advance.
 
 Algebraic coding works efficiently when there are a low number of

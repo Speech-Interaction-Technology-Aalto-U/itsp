@@ -17,7 +17,7 @@ only a noisy observation of $y$. The desired signal lies in a sub-space,
 so all the other dimensions have only noise in them and we can remove
 them. We thus only need a mapping from the whole space to the sub-space.
 It turns out that such a mapping is a projection to the sub-space
-spanned by matrix $A$. In fact, the minimum mean square error (see
+spanned by matrix $A$. In fact, the {term}`minimum mean square error <Minimum mean square error (MMSE)>` (see
 [Linear regression](Linear_regression)) solution is exactly the
 [Moore-Penrose
 pseudo-inverse](https://en.wikipedia.org/wiki/Moore%E2%80%93Penrose_inverse).

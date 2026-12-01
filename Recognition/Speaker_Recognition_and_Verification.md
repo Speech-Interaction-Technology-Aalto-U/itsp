@@ -21,7 +21,7 @@ the user is expected to speak this text. However, in a text-independent
 system, the system has no prior knowledge about the text to be spoken
 and the user is not expected to be cooperative. Text-dependent systems
 achieve high speaker verification performance from relatively short
-utterances, while text-independent systems require long utterances to
+{term}`utterances <Utterance>`, while text-independent systems require long utterances to
 train reliable models and achieve good performance.
 
 ![](attachments/SV_Architecture.png)
@@ -34,9 +34,9 @@ phases: the training phase in which the target speakers are enrolled and
 the testing phase in which a decision about the identity of the speaker
 is taken. From a training point of view, speaker models can be
 classified into generative and discriminative. Generative models such as
-Gaussian Mixture Model (GMM) estimate the feature distribution within
+{term}`Gaussian Mixture Model <Gaussian mixture model (GMM)>` (GMM) estimate the feature distribution within
 each speaker. Discriminative models such as Support Vector Machine and
-Deep Neural Network (DNN), in contrast, model the boundary between
+{term}`Deep Neural Network <Deep neural network (DNN)>` (DNN), in contrast, model the boundary between
 speakers.
 
 The performance of speaker verification systems is degraded by the
@@ -48,7 +48,7 @@ include:
     such as using different microphones in enrolment and verification
     speech signals. 
 
-2.  Environmental noise and reverberation conditions. 
+2.  Environmental noise and {term}`reverberation` conditions. 
 
 3.  The differences in speaker voice such as ageing, health, speaking
     style and emotional state.
@@ -60,8 +60,7 @@ include:
 
 Many front-end processing are often used to process the speech signals
 and to extract the features which are used in the speaker verification
-system. The front-end processing consists of mainly voice activity
-detection (VAD), feature extraction and channel compensation techniques;
+system. The front-end processing consists of mainly {term}`voice activity detection <Voice activity detection (VAD)>` (VAD), feature extraction and channel compensation techniques;
 
 1.  [Voice activity detection (VAD)](Voice_activity_detection.ipynb);
     The main goal of voice activity detection is to determine which
@@ -78,7 +77,7 @@ detection (VAD), feature extraction and channel compensation techniques;
     signal which recognizes the identity of the speaker by their voice.
     The aim of feature extraction is to reduce the dimension of acoustic
     feature vectors by removing unwanted information and emphasizing the
-    speaker-specific information. The MFCCs are commonly used as the
+    speaker-specific information. The {term}`MFCCs <Mel-frequency cepstral coefficients (MFCC)>` are commonly used as the
     feature extraction technique for the modern speaker verification.
 3.  Channel compensation techniques are used to reduce the effect of
     channel mismatch and environmental noise. Channel compensation can
@@ -93,7 +92,7 @@ detection (VAD), feature extraction and channel compensation techniques;
 
 ## Speaker Modeling Techniques
 
-One of the crucial issues in speaker diarization is the techniques
+One of the crucial issues in {term}`speaker diarization` is the techniques
 employed for speaker modeling. Several modeling techniques have been
 used in speaker recognition and speaker diarization tasks. The
 state-of-the-art speaker modeling techniques in speaker diarization are
@@ -228,7 +227,7 @@ given utterance. This posterior distribution is a Gaussian distribution
 and the mean of this distribution corresponds exactly to i-vector. The
 Baum–Welch statistics are extracted using the UBM.
 
-Given a sequence of L frames  $ \{y_1,y_2,......,y_n\} $ and a
+Given a sequence of L {term}`frames <Frame>`  $ \{y_1,y_2,......,y_n\} $ and a
 UBM  $ \Omega $ composed of $ C $ mixture components defined in
 some feature space of dimension $ F $ , the Baum–Welch statistics
 needed to estimate the i-vector mixturefor a given speech utterance  $ u $
@@ -275,7 +274,7 @@ $$
 
   
 where  $ \mu $ and  $ \Sigma $ are the mean and the covariance
-matrix of a training corpus, respectively. The data is standardized
+matrix of a training {term}`corpus`, respectively. The data is standardized
 according to  covariance matrix  $ \Sigma $ and length-normalized
 (i.e., the i-vectors are confined to the hypersphere of unit radius.
 

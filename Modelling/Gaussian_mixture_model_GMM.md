@@ -16,15 +16,15 @@ observation has a (multivariate) Gaussian (normal) distribution.
 Speech signals however feature much more structure than simple Gaussian
 processes. For example voiced signals are very different from unvoiced
 signals, and within both voiced and unvoiced signals we have a multitude
-of distinct groups of utterances whose statistical characteristics are
+of distinct groups of {term}`utterances <Utterance>` whose statistical characteristics are
 clearly different. Modelling them all with a Gaussian process would
 ignore such structures and the model would therefore be inefficient. 
 
 *[Mixture models](https://en.wikipedia.org/wiki/Mixture_model)* is a
 type of models, where we assume that the signal under study consists of
 several distinct classes, where each class has its own unique
-statistical model. That is, for example the statistics of voiced sounds
-is clearly different from those of unvoiced sounds. We model each class
+statistical model. That is, for example the statistics of {term}`voiced sounds <Voiced sound>`
+is clearly different from those of {term}`unvoiced sounds <Unvoiced sound>`. We model each class
 with its own distribution and their joint distribution is the weighted
 sum of the class distributions. The weights of each distribution
 correspond to the frequency with which they appear in the signal. So if

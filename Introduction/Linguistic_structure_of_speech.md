@@ -111,14 +111,14 @@ marking down phones of speech with symbols (denoted with brackets \[
 \]). Phonetic transcription often makes use of the [International
 Phonetic
 Alphabet](https://en.wikipedia.org/wiki/International_Phonetic_Alphabet)
-(IPA). On a high level, phones can be divided into *vowels*
-(e.g., \[a\], \[i\], and \[u\])  and *consonants* (e.g.*,* \[p\], \[b\],
-\[s\]). While all vowels are voiced sounds (see [speech
+(IPA). On a high level, phones can be divided into *{term}`vowels <Vowel>`*
+(e.g., \[a\], \[i\], and \[u\])  and *{term}`consonants <Consonant>`* (e.g.*,* \[p\], \[b\],
+\[s\]). While all vowels are {term}`voiced sounds <Voiced sound>` (see [speech
 production](Speech_production_and_acoustic_properties)), consonants can
 be voiced or unvoiced.
 
 The primary determiner of vowel identity is position of the narrowest
-gap in the vocal tract (Fig. 2), as primarily controlled by tongue
+gap in the {term}`vocal tract` (Fig. 2), as primarily controlled by tongue
 position in the mouth. Vowels can be categorized in terms of
 their *openness/closeness* (how wide is the narrowest part of the vocal
 tract between tongue and top of the mouth), and *frontness/backness*
@@ -144,11 +144,11 @@ vocal tract, as in vowels. However, in consonants, the gap at the place
 of constriction is smaller or the airflow in the tract is completely
 blocked for a period of time. In addition, the constriction can be
 created at different positions of the vocal tract using different
-articulators beyond the tongue, such as using lips, glottis, or uvula.
+articulators beyond the tongue, such as using lips, {term}`glottis`, or uvula.
 
 Manner of articulation refers to the manner that the constriction is
 created, including its temporal characteristics. For instance,
-*plosives* (e.g., unvoiced \[k\], \[p\] or voiced \[g\], \[b\]) consist
+*{term}`plosives <Plosive>`* (e.g., unvoiced \[k\], \[p\] or voiced \[g\], \[b\]) consist
 of a complete blockage, aka. *closure,* of the vocal tract. This causes
 accumulation of air pressure in the tract before the blockage, which
 then results in as a noisy burst of airflow when the closure is
@@ -157,10 +157,10 @@ and subsequent closures of the tract caused by tongue vibrating against
 the oral cavity structures at the given place of articulation (e.g.,
 tongue tip vibrating against alveolar ridge in \[r\]). *Taps and flaps*
 are similar to trills, but only consist of one quick closure and its
-release. *Fricatives* are turbulent sounds where the constriction is so
+release. *{term}`Fricatives <Fricative>`* are turbulent sounds where the constriction is so
 narrow that the air flowing though it becomes turbulent. This turbulence
 causes the "hissing" sound characteristic of fricatives, such as in
-\[s\], \[f\], and \[h\] (e.g., as in "*she*" or "*foam*"). *Nasals *are
+\[s\], \[f\], and \[h\] (e.g., as in "*she*" or "*foam*"). *{term}`Nasals <Nasal>` *are
 sounds where the oral cavity has a complete closure, but the air can
 enter the nasal cavity through the velar port and exit through nostrils,
 adding another branch to the vocal tract with its own resonances and
@@ -383,8 +383,8 @@ focus on those aspects of suprasegmentals that play a linguistic role.
 
 ### Intonation
 
-*Intonation* corresponds to variations in fundamental frequency (F0) of
-speech as a function of time in speech, as perceived in terms of pitch.
+*Intonation* corresponds to variations in {term}`fundamental frequency <Fundamental frequency (F0)>` (F0) of
+speech as a function of time in speech, as perceived in terms of {term}`pitch`.
 By altering the relative pitch as a function of underlying linguistic
 constituents or as a function of relative position in the utterance, the
 speaker can signal information such as *emphasis*, *surprisal*,
@@ -493,8 +493,7 @@ speech recognizer, which is suitable for cases where the acoustic speech
 signal and the corresponding spoken text are known. Assuming that the
 text is faithful to the underlying speech contents, a good recognizer
 can produce much more accurate phonemic transcription and/or timestamps
-for word boundaries than what would be achievable by regular automatic
-speech recognition without the reference text.
+for word boundaries than what would be achievable by regular {term}`automatic speech recognition <Automatic speech recognition (ASR)>` without the reference text.
 
 ## Further reading and used materials
 

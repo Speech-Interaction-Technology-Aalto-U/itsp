@@ -21,7 +21,7 @@ There are several different ways to measure jitter and shimmer. For
 instance, when detecting voice disorders, they are measured as
 percentages of the average period, where values above certain thresholds
 are potentially related to pathological voices. Jitter and shimmer are
-most clearly detected from long, sustained vowels.
+most clearly detected from long, sustained {term}`vowels <Vowel>`.
 
 A commonly used jitter value is the absolute jitter. This measure
 expresses the average absolute difference between consecutive periods.

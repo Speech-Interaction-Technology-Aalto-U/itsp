@@ -10,13 +10,13 @@ interactions, such that it becomes difficult to separate them.
     source model can for example describe the statistical distribution
     of speech signals and their characteristics. One such model would be
     a model of the [fundamental frequency](#content:f0);
-    voiced signals have a fundamental frequency and we can specify the
+    voiced signals have a {term}`fundamental frequency <Fundamental frequency (F0)>` and we can specify the
     range where fundamental frequencies of speech signals can lie. Other
     obvious characteristics of speech signals we can model include the
     intensity of speech and how it can change over time, as well as the
-    spectral envelope, what shapes are possible and how they can change
+    {term}`spectral envelope`, what shapes are possible and how they can change
     over time.
--   *Perceptual models* characterize *what* human listeners *can hear*
+-   *{term}`Perceptual models <Perceptual model>`* characterize *what* human listeners *can hear*
     and *how* much they appreciate different qualities. Perceptual
     models thus try to predict how humans evaluate quality. To construct
     perceptual models we need to ask human listeners questions like "Can
@@ -40,7 +40,7 @@ then objectively evaluating speech content. However, if we want for
 example that a humanoid robot behaves like a human, then it should not
 understand speech in situations where a human would not.
 
-As another example, consider a noise attenuation task, where our
+As another example, consider a {term}`noise attenuation` task, where our
 objective is to restore the original speech from a corrupted sample. We
 can then remove noise and only evaluate objectively how close we are to
 the original. This is an unambiguous objetive task, where perception

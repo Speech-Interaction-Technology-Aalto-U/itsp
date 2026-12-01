@@ -14,9 +14,9 @@ Evaluation over the life-cycle of a product. The blue bars are *gates*: mileston
 | Stage | Purpose | Subjective evaluation | Objective evaluation | Feedback time | Statistics |
 |---|---|---|---|---|---|
 | Algorithm development | Find what works, catch bugs | Informal listening by the developer: 1 expert, few sounds | Metrics on a development set: cheap and repeatable, but biased | Minutes to hours | Possible for metrics; none for listening |
-| **Gate: algorithm milestone** | Decide whether the idea is worth pursuing | Small expert test (e.g. MUSHRA with about 6–10 colleagues), small set of sounds | Metrics on a held-out test set | Days | Reasonable |
+| **Gate: algorithm milestone** | Decide whether the idea is worth pursuing | Small expert test (e.g. {term}`MUSHRA` with about 6–10 colleagues), small set of sounds | Metrics on a held-out test set | Days | Reasonable |
 | Product development | Track progress, catch regressions | Rarely | Automatic periodic (e.g. nightly) tests | Overnight | Confidence tests recommended |
-| **Gate: product milestone** (market, standard) | Show quality to users or a standards body | Large test with naïve listeners (e.g. P.800), in a lab or crowdsourced; more sounds | Large-scale metrics | Weeks | Essential |
+| **Gate: product milestone** (market, standard) | Show quality to users or a standards body | Large test with {term}`naïve listeners <Naïve listener>` (e.g. P.800), in a lab or crowdsourced; more sounds | Large-scale metrics | Weeks | Essential |
 | Monitoring after deployment | Catch faults; follow changing user needs | Periodic tests, user feedback | Continuous or periodic small tests, often without a reference signal | Continuous | Detect trends and changes |
 
 Why have so many steps? Because a problem found late costs much more to fix than one found early. A bug caught by the developer's own ears costs a few minutes. The same bug found in a large listening test costs weeks and the price of the test. Found by customers, it can cost the product. The cheap tests early on exist so that the expensive tests at the gates rarely fail.
@@ -37,13 +37,13 @@ Fixing these in advance avoids a common trap: once we see the results, it is tem
 While developing an algorithm, we need fast feedback, so that we can try an idea, see the result, and try again.
 
 - **Informal listening.** The developer listens to the output. This is the fastest feedback there is, and it catches a large share of bugs, since programming errors often cause loud and obvious distortions. However, it uses only one listener, who is an expert and also biased: the developer knows exactly what to listen for and wants the method to work. Only a few sounds can be checked, and there is no statistical validation.
-- **[Objective metrics](#content:objectiveevaluation).** Metrics such as PESQ, STOI or the word error rate can be computed automatically. They are cheap and repeatable, and we can apply [statistical tests](#content:analysisofresults) to them. How fast they give feedback depends on the size of the dataset. However, they only *approximate* what listeners would say, so they are biased in their own way.
+- **[Objective metrics](#content:objectiveevaluation).** Metrics such as {term}`PESQ`, STOI or the {term}`word error rate <Word error rate (WER)>` can be computed automatically. They are cheap and repeatable, and we can apply [statistical tests](#content:analysisofresults) to them. How fast they give feedback depends on the size of the dataset. However, they only *approximate* what listeners would say, so they are biased in their own way.
 
 ## Gate: algorithm milestone
 
 At the end of algorithm development, we decide whether the method is good enough to build a product on. The evidence should now be more reliable than one person's opinion.
 
-- **Small expert listening test.** Colleagues act as expert listeners, for example in a [MUSHRA](#content:subjectiveevaluation) test with about 6–10 listeners. With expert listeners, statistical validation is reasonable even with this small number. The test takes a few days, and it still uses a small set of sounds.
+- **Small expert listening test.** Colleagues act as {term}`expert listeners <Expert listener>`, for example in a [MUSHRA](#content:subjectiveevaluation) test with about 6–10 listeners. With expert listeners, statistical validation is reasonable even with this small number. The test takes a few days, and it still uses a small set of sounds.
 - **Objective metrics.** These are the low-hanging fruit: we already have them from development, so it is easy to include them. They should now be computed on a *held-out* test set, that is, data that was not used during development. Statistical validation is reasonable, and the results come quickly.
 
 ## Product development
@@ -61,7 +61,7 @@ Before the product goes to market, or before a method is accepted into a standar
 - **Crowdsourced tests.** Instead of a listening lab, tests can be run online with listeners recruited through a crowdsourcing platform. ITU-T Recommendation [P.808](https://www.itu.int/rec/T-REC-P.808) describes how to do this {cite}`naderi2020p808`. Crowdsourced tests are cheaper and faster than lab tests, but noisier, because we cannot control the listeners' equipment or surroundings. They suit this gate and also periodic monitoring.
 - **Large-scale objective metrics** on a large test set. Here too, statistical confidence tests are very important.
 - **Tests on real devices.** For a phone or a headset, the sound also depends on the microphones, loudspeakers and the acoustics of the device. Standards such as 3GPP TS 26.131 and TS 26.132 define requirements and test methods for the acoustics of mobile terminals.
-- **Conformance tests.** For a standardised method, such as a speech codec, every implementation must give the same result. Standards therefore come with fixed *test vectors*: input files and the exact outputs that a correct implementation must produce.
+- **Conformance tests.** For a standardised method, such as a speech {term}`codec`, every implementation must give the same result. Standards therefore come with fixed *test vectors*: input files and the exact outputs that a correct implementation must produce.
 
 ## Monitoring after deployment
 
@@ -78,7 +78,7 @@ After the product is in use, evaluation continues.
 
 ### Overfitting to the metric
 
-If developers tune a method against one objective metric for months, the method can learn to please the metric instead of the listener. This is known as *Goodhart's law*: when a measure becomes a target, it stops being a good measure {cite}`goodhart1984problems,strathern1997improving`. The same happens if a metric is used as the loss function when training a neural network. That metric can then no longer be used to evaluate the network.
+If developers tune a method against one objective metric for months, the method can learn to please the metric instead of the listener. This is known as *Goodhart's law*: when a measure becomes a target, it stops being a good measure {cite}`goodhart1984problems,strathern1997improving`. The same happens if a metric is used as the loss function when training a {term}`neural network`. That metric can then no longer be used to evaluate the network.
 
 To reduce this risk,
 
@@ -88,7 +88,7 @@ To reduce this risk,
 
 ### Check that metrics still agree with listeners
 
-An objective metric is only useful if it agrees with what listeners hear. Metrics are designed and tested for certain types of distortion, and they can fail for others. For example, PESQ was not designed for distortions caused by processing in the spectral domain, and classical metrics can give misleading results for the sounds produced by neural codecs and generative models {cite}`manocha2022audio`. At each gate, we should therefore use the results of the subjective test to check that the objective metrics still follow the listeners' ratings.
+An objective metric is only useful if it agrees with what listeners hear. Metrics are designed and tested for certain types of distortion, and they can fail for others. For example, PESQ was not designed for distortions caused by processing in the spectral domain, and classical metrics can give misleading results for the sounds produced by neural codecs and generative models {cite}`manocha2022audio`. At each gate, we should therefore use the results of the {term}`subjective test` to check that the objective metrics still follow the listeners' ratings.
 
 ### Coverage of the test material
 
@@ -96,4 +96,4 @@ A test is only as good as the sounds that are in it. A method that works well fo
 
 ### Other performance measures
 
-[Other performance measures](#content:otherperformance), such as computational complexity, memory use and latency, follow the same path. During development, they are estimated, for example by counting operations (WMOPS). At the product gate, they are measured on the target hardware.
+[Other performance measures](#content:otherperformance), such as {term}`computational complexity`, memory use and latency, follow the same path. During development, they are estimated, for example by counting operations (WMOPS). At the product gate, they are measured on the target hardware.

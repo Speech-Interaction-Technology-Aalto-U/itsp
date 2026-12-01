@@ -3,7 +3,7 @@
 ## Introduction
 
 Many of the most descriptive features of speech are described by energy;
-for example, formants are peaks and the fundamental frequency is visible
+for example, {term}`formants` are peaks and the {term}`fundamental frequency <Fundamental frequency (F0)>` is visible
 as a comb-structure in the power spectrum. A basic property of such
 features is that they are positive-valued. Negative values in energy are
 not physically realizable. However, most signal processing methods are
@@ -23,7 +23,7 @@ signals.
 ## Model definition
 
 Specifically, suppose that the power (or magnitude) spectrum of one
-window of a speech signal is represented as a $Nx1$ vector
+{term}`window` of a speech signal is represented as a $Nx1$ vector
 $v_k$, and furthermore we arrange the $K$ windows into an
 $NxK$ matrix $V$. The signal model we use is then
 
@@ -33,9 +33,9 @@ where $W$ is the $N\times M$ weight matrix, $H$ is the $M\times K$ model matrix 
 the scalar $M$ is the model order.
 
 The idea is that $H$ is a fixed matrix corresponding to our model of the
-signal, viz. the source model. It describes typical types features of
+signal, viz. the {term}`source model`. It describes typical types features of
 the data. With the weights $W$, we interpolate between the columns
-of $H$. In some sense, this is then a generalization of a codebook (see
+of $H$. In some sense, this is then a generalization of a {term}`codebook` (see
 [vector quantization](#content:vq)), but such that we
 interpolate between codevectors. In addition, we require that all
 elements of $W$ and $H$ are non-negative, such that we ensure that $V$

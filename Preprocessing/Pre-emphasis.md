@@ -24,7 +24,7 @@ frequency components at 6kHz.
 A common pre-processing tool used to compensate for the average spectral
 shape is *pre-emphasis*, which emphasises higher frequencies. Typically,
 pre-emphasis is applied as a time-domain FIR filter with one free
-parameter, for example, in speech coding at a sampling rate of 8kHz or
+parameter, for example, in speech coding at a {term}`sampling rate` of 8kHz or
 12.8kHz, we use the pre-emphasis filter $ P(z)=1-0.68 z^{-1} $ {cite:p}`backstrom2017speech`. The
 spectrum of this filter is illustrated below. After applying the
 filter, the spectrum is more flat and we can apply fixed-point
@@ -32,7 +32,7 @@ arithmetic with a lower accuracy and thus better optimize CPU
 consumption.
 
 There are numerous different ways of tuning pre-emphasis. Firstly,
-though the average spectrum is decaying, unvoiced fricatives have
+though the average spectrum is decaying, unvoiced {term}`fricatives <Fricative>` have
 typically *more* energy at the high frequencies. Excessive pre-emphasis
 would therefore cause problems for fricatives. Pre-emphasis also has an
 effect on both perceptual and statistical modelling as well as

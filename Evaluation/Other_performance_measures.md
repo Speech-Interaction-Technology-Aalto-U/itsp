@@ -79,7 +79,7 @@ The Big-O notations give us an intuitive idea of the complexity of
 specific algorithms. This allows us to compare which algorithm to use
 and choose the most efficient option. However, in applications like
 speech coding, it is important to know the exact number of operations
-the system needs to perform to process each audio frame.
+the system needs to perform to process each audio {term}`frame`.
 
 The ITU-T provides guidelines to measure the number of operations in a
 program. This measurement considers that not all the operations

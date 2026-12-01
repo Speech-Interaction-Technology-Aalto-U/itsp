@@ -11,7 +11,7 @@ An ASR system produces the most likely word sequence given an incoming
 speech signal.  The statistical approach for speech recognition has
 dominated Automatic Speech Recognition (ASR) research over the last few
 decades leading to a number of successes. The problem of speech
-recognition is defined as the conversion of spoken utterances into
+recognition is defined as the conversion of spoken {term}`utterances <Utterance>` into
 textual sentences by a machine.  In the statistical framework, the
 Bayesian decision rule is employed to find the most probable word
 sequence, $ \hat H $ , given the observation sequence $ O = (o_1,
@@ -45,7 +45,7 @@ modeled by the language model.
     carry sufficient information for recognition in the later stage.
 -   Acoustic Model: It contains a statistical representation of the
     distinct sounds that make up each word in the Language Model or
-    Grammar.  Each distinct sound corresponds to a phoneme.
+    Grammar.  Each distinct sound corresponds to a {term}`phoneme`.
 -   Language Model: It contains a very large list of words and their
     probability of occurrence in a given sequence.
 -   Decoder: It is a software program that takes the sounds spoken by a
@@ -151,11 +151,11 @@ each model is independent of each other and plays a different role.
 While the acoustic model models the mapping between speech input and
 feature sequence, the pronunciation model maps between phonemes (or
 sub-phonemes) to graphemes, and the language model maps the character
-sequence to fluent final transcription.
+sequence to fluent final {term}`transcription`.
 
 **Acoustic Model:**  In the acoustic model, the observation
-probability  is generally represented by GMM. The posterior probability
-distribution of hidden state can be calculated by DNN method. These two
+probability  is generally represented by {term}`GMM <Gaussian mixture model (GMM)>`. The posterior probability
+distribution of hidden state can be calculated by {term}`DNN <Deep neural network (DNN)>` method. These two
 different calculations result into two different models, namely HMM-GMM
 and HMM-DNN. HMM-GMM model was a general structure for many speech
 recognition systems. However, with the development of deep learning
@@ -166,12 +166,12 @@ Thus, HMM-GMM model is replaced by HMM-DNN since HMM-GMM provides better
 results compared to HMM-GMM and becomes state-of-the-art ASR model. In
 the HMM-based model, different modules use different technologies and
 have different roles. While the HMM is mainly used to do dynamic time
-warping at the frame level, GMM and DNN are used to calculate emission
+warping at the {term}`frame` level, GMM and DNN are used to calculate emission
 probability of HMM hidden states.
 
 **Pronunciation Model:** Its main objective is achieve the connection
 between acoustic sequence and language sequence. The dictionary includes
-various levels of mapping, such as pronunciation to phone, phone to
+various levels of mapping, such as pronunciation to {term}`phone`, phone to
 trip-hone. The dictionary is used to achieve structural mapping and map
 the probability calculation relationship.
 
@@ -270,8 +270,8 @@ CTC-Based End-to-End Model
 Although HMM-DNN provides still state-of-the-art results, the role
 played by DNN is limited. It is mainly used to model the posterior state
 probability of HMM’s hidden state. The time-domain feature is still
-modeled by HMM. When attempting to model time-domain features using RNN
-or CNN instead of HMM, it faces a data alignment problem: both RNN and
+modeled by HMM. When attempting to model time-domain features using {term}`RNN <Recurrent neural network (RNN)>`
+or {term}`CNN <Convolutional neural network (CNN)>` instead of HMM, it faces a data alignment problem: both RNN and
 CNN’s loss functions are defined at each point in the sequence, so in
 order to be able to perform training, it is necessary to know the
 alignment relation between RNN output sequence and target sequence.

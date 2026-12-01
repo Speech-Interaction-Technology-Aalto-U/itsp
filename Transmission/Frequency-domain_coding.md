@@ -7,8 +7,8 @@ representation](#stft) of the signal. Such coding
 methods are especially suitable for signals which have prolonged
 stationary parts, such as many instrument-sounds, which are often
 stationary for the duration of a note, more or less. Frequency-domain
-codecs are based on [entropy coding](Entropy_coding) where the
-quantization accuracy is chosen with a [perceptual
+{term}`codecs <Codec>` are based on [entropy coding](Entropy_coding) where the
+{term}`quantization` accuracy is chosen with a [perceptual
 model](Perceptual_modelling_in_speech_and_audio_coding).
 
 Classical speech coding is however based on [code-excited linear
@@ -21,7 +21,7 @@ and sung parts, and there are frequent and seamless transitions between
 such modalities. For a unified codec, which can encode both speech,
 music, generic audio and their mixtures, we therefore needs codecs which
 support also frequency-domain coding. Besides, stationary parts of
-speech such as fricatives can sometimes be more efficiently encoded with
+speech such as {term}`fricatives <Fricative>` can sometimes be more efficiently encoded with
 frequency-domain coding anyway.
 
 Such codecs, which encode both speech, music and generic audio are often
@@ -30,7 +30,7 @@ as [MPEG
 USAC](https://en.wikipedia.org/wiki/Unified_Speech_and_Audio_Coding),
 [3GPP EVS](https://en.wikipedia.org/wiki/Enhanced_Voice_Services) and
 [Opus](https://en.wikipedia.org/wiki/Opus_%28audio_format%29) are speech
-and audio codecs. Internally, they contain elements of both CELP and
+and audio codecs. Internally, they contain elements of both {term}`CELP <Code-excited linear prediction (CELP)>` and
 frequency-domain coding and they switch between these modes depending on
 the content.
 
@@ -40,8 +40,7 @@ transform such as the [MDCT](Modified_discrete_cosine_transform_MDCT.md),
 to choose the quantization accuracy, and [entropy
 coding](Entropy_coding) to transmit the quantized signal with the least
 amount of bits. At the decoder, the process is reversed (as is obvious).
-In many designs, the bitrate is variable, such that with the perceptual
-model we choose the desired perceptual accuracy, and entropy coder
+In many designs, the {term}`bitrate` is variable, such that with the {term}`perceptual model` we choose the desired perceptual accuracy, and {term}`entropy` coder
 compresses that as much as possible. Then we always have approximately
 the desired quality, but we however do not in advance know how many bits
 we will use. In other designs, we strive for fixed bitrate, such that we

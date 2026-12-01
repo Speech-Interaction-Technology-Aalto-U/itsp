@@ -12,10 +12,10 @@ applied include:
     verifying whether the speaker is who he claims to be (is it really
     you?).
 -   [*Speech synthesis*](Speech_Synthesis.md), which entails the creation of a natural sounding
-    speech signal from text input (text-to-speech).
+    speech signal from text input ({term}`text-to-speech <Text-to-speech (TTS)>`).
 -   *[Speech enhancement](Speech_enhancement)*, refers to improving a
     recorded speech signal, for example with the objective of removing
-    background noise (noise attenuation) or the effect of room
+    background noise ({term}`noise attenuation`) or the effect of room
     acoustics.
 -   [*Wake-word* and *keyword detection*](Recognition/Wake-word_and_keyword_spotting), refers to the task
     where the purpose is to find single characterizing words from
@@ -31,7 +31,7 @@ applied include:
     or not (is someone speaking?). Many of the above tasks are
     resource-intensive operations, such that we would like to, for
     example, use speech recognition only when speech is present. We can
-    therefore first use a simple VAD to determine whether a signal is
+    therefore first use a simple {term}`VAD <Voice activity detection (VAD)>` to determine whether a signal is
     speech or not, and only start the speech recognizer when speech is
     present.
 -   [*Speech

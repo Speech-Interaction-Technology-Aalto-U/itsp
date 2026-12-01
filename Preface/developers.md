@@ -72,6 +72,16 @@ For an example of the use of both hidden and removed codeblocks, see [Enhancemen
 
 We use a bibtex based approach stored at [references.bib](../references.bib). For instructions, see e.g. [Jupyter-book/citations and references](https://jupyterbook.org/en/stable/content/citations.html). For an example, see [Computational_models_of_human_language_processing](../Computational_models_of_human_language_processing.md).
 
+(content:developers-glossary)=
+### Glossary
+
+The book has a [glossary](../Glossary.md), written with the MyST `{glossary}` directive. Whenever you add a new page or section, or rewrite a large part of one, check whether it needs new glossary entries:
+
+1. List the field-specific terms that the new text uses or introduces, and check which of them are missing from [Glossary.md](../Glossary.md).
+2. Add each missing term in alphabetical order. Put any acronym in brackets after the full name, for example `Mean opinion score (MOS)`. Do not use math in the term, because links to it would then fail. Write the definition in one to three short sentences of plain language, and end it with "See also" and a link to the page that explains the term.
+3. In the new text, link the first use of each glossary term on the page with the `{term}` role. Write ``{term}`phoneme` `` if the text matches the term, and ``{term}`MOS <Mean opinion score (MOS)>` `` if it does not. Case does not matter. Do not add links in headings, math, code or existing links, nor on the page that the glossary entry itself points to.
+4. Build the book and check that there are no warnings of the type "Cross reference target was not found: term-…". Such a warning means that the text in a `{term}` role does not match any glossary term exactly. If you rename a glossary term, update all `{term}` roles that point to it.
+
 
 ### Executing notebooks / MyBinder badge
 

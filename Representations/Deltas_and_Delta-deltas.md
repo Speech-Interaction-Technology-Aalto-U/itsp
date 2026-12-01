@@ -2,9 +2,9 @@
 
 
 In [recognition tasks](#content:recotasks), such as
-phoneme recognition or voice activity detection, a classic input feature
+{term}`phoneme` recognition or {term}`voice activity detection <Voice activity detection (VAD)>`, a classic input feature
 are the [mel-frequency cepstral coefficients](#content:mfcc)
-(MFCCs). They describes the instantaneous, spectral envelope shape of
+({term}`MFCCs <Mel-frequency cepstral coefficients (MFCC)>`). They describes the instantaneous, {term}`spectral envelope` shape of
 the speech signal. However, speech signals are time-variant signals and
 in a constant flux. Though we describe speech in linguistics as
 concatenated sequences of phonemes, the acoustical signal is more
@@ -47,7 +47,7 @@ accumulated.
 
 Note that the delta-features are linear transforms of the input
 features, such that if they are combined with a linear layer in a
-subsequent neural network, then in principle, the two consecutive linear
+subsequent {term}`neural network`, then in principle, the two consecutive linear
 layers are redundant. However, using delta-features can still provide a
 benefit in convergence.
 
