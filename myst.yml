@@ -12,6 +12,7 @@ project:
     - name: Mariem Bouafif Mansali
     - name: Daniel Ramos
     - name: Mohammad Hassan Vali
+    - name: Lauri Juvela
   exclude:
     - _build
     - Thumbs.db
