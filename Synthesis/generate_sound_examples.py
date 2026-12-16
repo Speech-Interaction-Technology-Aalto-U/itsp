@@ -18,6 +18,12 @@ Steps (run in this order; each writes WAV files to sounds/ next to this script):
                    Needs: torch, speechbrain, transformers, phonemizer + espeak.
   control          FastSpeech 2 with changed speaking rate and pitch.
                    Needs: as for acoustic.
+  alignment        Attention weights of Tacotron 2 for acoustic_tacotron2.wav,
+                   saved to sounds/acoustic_tacotron2_alignment.npz for the
+                   figure in generate_synthesis_figures.py. Repeats the
+                   Tacotron 2 part of acoustic with the same random seed and
+                   checks that the result matches the WAV file.
+                   Needs: as for acoustic.
   zeroshot         Zero-shot synthesis with Chatterbox, with VCTK voice prompts.
                    Needs: chatterbox-tts (best in its own environment).
   describe         Parler-TTS controlled by text descriptions.
@@ -37,6 +43,8 @@ SOUNDS = os.path.join(HERE, "sounds")
 CACHE = os.environ.get("ITSP_MODEL_CACHE",
                        os.path.expanduser("~/.cache/itsp_models"))
 THREADS = int(os.environ.get("ITSP_THREADS", "4"))
+# Newer SpeechBrain versions move models to a GPU (also Apple MPS) by default.
+CPU = {"device": "cpu"}
 
 # Text used for all synthesis examples.
 TEXT = ("Speech synthesis has changed more in the last ten years "
@@ -144,7 +152,8 @@ def vocoders():
 
     # HiFi-GAN trained on LibriTTS (other speakers than the test sentence).
     hifigan = HIFIGAN.from_hparams(source="speechbrain/tts-hifigan-libritts-22050Hz",
-                                   savedir=os.path.join(CACHE, "hifigan-libritts"))
+                                   savedir=os.path.join(CACHE, "hifigan-libritts"),
+                                run_opts=CPU)
     with torch.no_grad():
         y = hifigan.decode_batch(mel.unsqueeze(0)).squeeze().numpy()
     save("vocoder_hifigan.wav", y, 22050)
@@ -168,13 +177,22 @@ def vocoders():
 def _speechbrain_ljspeech():
     from speechbrain.inference.vocoders import HIFIGAN
     return HIFIGAN.from_hparams(source="speechbrain/tts-hifigan-ljspeech",
-                                savedir=os.path.join(CACHE, "hifigan-ljspeech"))
+                                savedir=os.path.join(CACHE, "hifigan-ljspeech"),
+                                run_opts=CPU)
 
 
 def _fastspeech2():
     from speechbrain.inference.TTS import FastSpeech2
     return FastSpeech2.from_hparams(source="speechbrain/tts-fastspeech2-ljspeech",
-                                    savedir=os.path.join(CACHE, "fastspeech2-ljspeech"))
+                                    savedir=os.path.join(CACHE, "fastspeech2-ljspeech"),
+                                run_opts=CPU)
+
+
+def _tacotron2():
+    from speechbrain.inference.TTS import Tacotron2
+    return Tacotron2.from_hparams(source="speechbrain/tts-tacotron2-ljspeech",
+                                  savedir=os.path.join(CACHE, "tacotron2-ljspeech"),
+                                run_opts=CPU)
 
 
 def acoustic():
@@ -183,9 +201,7 @@ def acoustic():
     limit_threads()
     hifigan = _speechbrain_ljspeech()
 
-    from speechbrain.inference.TTS import Tacotron2
-    tacotron2 = Tacotron2.from_hparams(source="speechbrain/tts-tacotron2-ljspeech",
-                                       savedir=os.path.join(CACHE, "tacotron2-ljspeech"))
+    tacotron2 = _tacotron2()
     with torch.no_grad():
         mel, _, _ = tacotron2.encode_text(TEXT)
         y = hifigan.decode_batch(mel).squeeze().numpy()
@@ -204,6 +220,48 @@ def acoustic():
     with torch.no_grad():
         y = model(**tokenizer(TEXT, return_tensors="pt")).waveform.squeeze().numpy()
     save("acoustic_vits.wav", y, model.config.sampling_rate)
+
+
+def alignment():
+    """Attention weights of Tacotron 2 for the sentence in acoustic_tacotron2.wav.
+
+    Tacotron 2 uses dropout also at synthesis time, so each run gives a slightly
+    different result. This step repeats the Tacotron 2 part of acoustic() with
+    the same random seed and checks that the waveform matches the WAV file, so
+    that the weights belong to the sound example on the page.
+    """
+    import numpy as np
+    import torch
+    limit_threads()
+    hifigan = _speechbrain_ljspeech()
+    tacotron2 = _tacotron2()
+    with torch.no_grad():
+        mel, _, align = tacotron2.encode_text(TEXT)
+        y = hifigan.decode_batch(mel).squeeze().numpy()
+    # Compare with the file, after the same level normalisation as in save().
+    ref, sr = load("acoustic_tacotron2.wav")
+    tmp = "_check_tacotron2.wav"
+    save(tmp, y, 22050)
+    new, _ = load(tmp)
+    os.remove(os.path.join(SOUNDS, tmp))
+    # Other library versions give small numerical differences, but a run with
+    # a different dropout pattern has a different length and shape.
+    match = len(ref) == len(new) and np.corrcoef(ref, new)[0, 1] > 0.999
+    corr = np.corrcoef(ref, new)[0, 1] if len(ref) == len(new) else float("nan")
+    print(f"Length {len(new)} vs {len(ref)} samples, correlation {corr:.5f}; "
+          f"matches the WAV file: {match}")
+    if not match:
+        raise SystemExit("The run does not match acoustic_tacotron2.wav; "
+                         "alignment not saved.")
+    from speechbrain.utils.text_to_sequence import _id_to_symbol
+    ids, _ = tacotron2.text_to_seq(TEXT)
+    symbols = np.array([_id_to_symbol[i] for i in ids])
+    out = os.path.join(SOUNDS, "acoustic_tacotron2_alignment.npz")
+    # Weights: (decoder steps, input symbols). One step is one mel frame of
+    # 256 samples at 22.05 kHz.
+    np.savez_compressed(out, weights=align.squeeze(0).numpy().astype(np.float32),
+                        symbols=symbols, hop_seconds=256 / 22050)
+    print("Wrote", out)
 
 
 def control():
@@ -278,6 +336,7 @@ def describe():
 
 if __name__ == "__main__":
     steps = {"vocoders": vocoders, "acoustic": acoustic, "control": control,
+             "alignment": alignment,
              "zeroshot": zeroshot, "describe": describe}
     if len(sys.argv) >= 3 and sys.argv[1] == "prepare":
         prepare(sys.argv[2])

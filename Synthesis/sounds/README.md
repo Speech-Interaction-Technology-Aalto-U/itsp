@@ -39,6 +39,7 @@ The Chatterbox examples contain an inaudible watermark (Perth), which the model 
 | `acoustic_tacotron2.wav` | Tacotron 2 + HiFi-GAN. |
 | `acoustic_fastspeech2.wav` | FastSpeech 2 + HiFi-GAN. |
 | `acoustic_vits.wav` | VITS. |
+| `acoustic_tacotron2_alignment.npz` | Attention weights of Tacotron 2 for `acoustic_tacotron2.wav` (decoder steps × input characters), with the input characters and the frame hop. Made in December 2026 with step `alignment`, which repeats the Tacotron 2 run with the same random seed; the waveform matched the file (same length, correlation 0.99998; the small difference comes from newer library versions: torch 2.15.0, SpeechBrain 1.1.2). Used for the figure `attachments/tacotron2_alignment.svg`. |
 | `control_fastspeech2_slow.wav`, `_fast.wav` | FastSpeech 2 with all durations multiplied by 1.35 and 0.75. |
 | `control_fastspeech2_high.wav`, `_low.wav` | FastSpeech 2 with the pitch multiplied by 1.3 and 0.8. |
 | `zeroshot_chatterbox_p247.wav` | Chatterbox, voice prompt `vctk_p247_016_mic2.wav`. |
