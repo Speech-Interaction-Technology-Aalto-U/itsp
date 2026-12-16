@@ -3,6 +3,10 @@
 
 Speech synthesis means producing speech with a computer. Most often, the input is written text, and the systems are then called text-to-speech (TTS) systems. Speech synthesis is used in
 
+```{admonition} Review (LJ)
+:class: warning
+Add conversational AI and speech interfaces with LLMs; this is a variant of the voice assistant line; people are using voice interfaces for coding agents
+```
 - screen readers and other tools for people with visual impairments or reading difficulties,
 - voice assistants, navigation systems and other spoken interfaces,
 - audiobooks, dubbing and speech-to-speech translation, and
@@ -22,6 +26,11 @@ A classical TTS system has three blocks ({numref}`fig:synthesis_pipelines`, seco
 
 Over time, these blocks have been merged and replaced. Unit selection systems replace the acoustic model and vocoder by choosing and joining pieces of recorded speech. Neural two-stage systems keep the structure, but use neural networks for both the acoustic model and the vocoder. The features between them are then usually a mel spectrogram (see [Mel-cepstrum](#content:melcepstrum)). End-to-end systems learn the whole path from phonemes or characters to the waveform as one network. Codec language models describe speech as a sequence of discrete *tokens*, much like words in text, and generate them with the same type of model that is used for text.
 
+```{admonition} Review (LJ)
+:class: warning
+Codec language model has a voice prompt in the gray box, but no speech as input. 
+```
+
 ```{figure} Synthesis/attachments/synthesis_pipelines.svg
 :name: fig:synthesis_pipelines
 
@@ -40,7 +49,17 @@ Text analysis converts the input text into a representation that tells the later
 
 In classical systems, each of these tasks is a separate module, made with rules, dictionaries and small statistical models. In neural systems, much of this work moves into the acoustic model. Many end-to-end systems take characters or subword tokens as input and learn pronunciation and prosody from data. Even so, most practical systems still normalise the text first, and many still convert it to phonemes. Phonemes make it possible to fix the pronunciation of a single word, and they help when there is little training data, such as for languages with few speakers. Errors in text normalisation are still among the most common errors of modern systems.
 
+```{admonition} Review (LJ)
+:class: warning
+Prosody prediction has mostly moved to neural models, but G2P and normalisation are still useful
+```
+
 ## A short history
+
+```{admonition} Review (LJ)
+:class: warning
+Would a warped timeline work here? There are more events in recent history. Tacotron 2 should be centered on the tick
+```
 
 {numref}`fig:synthesis_timeline` shows the main families of methods over time.
 
@@ -60,6 +79,10 @@ Approximate timeline of speech synthesis methods, with some milestones. Grey: me
 
 The main goals of speech synthesis are speech that is
 
+```{admonition} Review (LJ)
+:class: warning
+Modern evaluation tends to ask about human-likeness instead of naturalness.
+```
 - **natural**: it sounds like a human speaker,
 - **intelligible**: listeners understand every word,
 - **similar to a target speaker**, when the system should speak with a particular voice, and

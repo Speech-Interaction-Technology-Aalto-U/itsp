@@ -1,0 +1,100 @@
+# Review of `speech-synthesis-update`
+
+## Summary of review comments
+
+Reviewer: LJ, 2026-12-11. The comments are `Review (LJ)` boxes in the pages themselves (15 boxes in 6 files); this is an overview, grouped by theme. Page names refer to the files in `Synthesis/` unless marked otherwise.
+
+### Structure and coverage
+
+1. **Organise the acoustic models by type, not by date.** The split between *Neural acoustic models* and *Large-scale and zero-shot synthesis* looks chronological (before and after about 2023). Diffusion and flow-matching acoustic models (Grad-TTS, Matcha-TTS, and F5-TTS / E2 TTS as an architecture) belong on *Neural acoustic models*; the large-scale page could focus on data scale, voice prompts and in-context learning. (*Neural acoustic models*, after "Non-autoregressive models with explicit durations")
+2. **Two-stage acoustic models as a general idea.** A first stage gives a coarse, averaged or discrete representation, and a second (often generative) stage adds the detail: Tacotron 2 postnet, Grad-TTS, VALL-E (AR then NAR), Chatterbox, MELLE. Also explain how the stages are trained: separately with teacher forcing (VALL-E, Chatterbox, CosyVoice) or jointly (Grad-TTS, Tacotron 2, MELLE). (*Large-scale…*, after "Hybrid and masked models")
+3. **Attention could have its own section.** Tacotron-style single-head cross-attention shows the alignment problem and explains attention itself. Depends on the aims and scope discussion below. (*Neural acoustic models*, "From hidden Markov models to neural networks")
+4. **Add conversational AI and LLM speech interfaces** to the applications, as a variant of voice assistants; people use voice interfaces for coding agents. (`Speech_Synthesis.md`, introduction)
+
+### Technical corrections
+
+5. **VALL-E cannot stream.** Its NAR model runs only after the AR model has generated the first codebook for the whole utterance. Qualify the streaming claim (with a delay-pattern, depth-transformer or single-codebook model as the example) or remove it from the VALL-E row of the comparison table. (*Large-scale…*, "Neural codec language models")
+6. **Semantic tokens** come from masked token prediction in speech SSL models, not from acoustic decoding; they are "semantic" because context defines meaning, as in statistical NLP. (*Large-scale…*, "Speech as tokens")
+7. **Text analysis:** prosody prediction has mostly moved to neural models, but G2P and text normalisation are still useful. (`Speech_Synthesis.md`, "Text analysis")
+8. **Evaluation:** modern evaluation tends to ask about human-likeness rather than naturalness. (`Speech_Synthesis.md`, "What makes a good synthesiser?")
+
+### Figures and writing
+
+9. **TTS structure figure:** the codec language model has a voice prompt in the grey box, but no speech as input. (`Speech_Synthesis.md`, "The structure of a TTS system")
+10. **History timeline:** consider a warped time axis, as there are more events recently; Tacotron 2 should be centred on its tick. (`Speech_Synthesis.md`, "A short history")
+11. **Style:** the first paragraph of *Large-scale and zero-shot synthesis* reads like an AI-written blog post; use more neutral scientific writing.
+
+### Sound examples
+
+12. **Show which model and code made each example**, visibly in the tables: Hugging Face model id (linked), library call (mostly SpeechBrain and Transformers, plus Vocos, pyworld, librosa, Chatterbox), and a link to the function in `generate_sound_examples.py`. This gives students a pointer to runnable code. At the moment the details are only in `sounds/README.md`, whose link downloads the raw Markdown file, and the script is not linked from the pages. (All four pages with sound examples)
+
+### To check before the meeting
+
+- The details on VALL-E, MELLE, Chatterbox and CosyVoice in comments 2 and 5 were written from memory; check them against the papers. MELLE is not yet in `references.bib`.
+
+# To do
+
+## Review of `speech-synthesis-update` (started 2026-12-11)
+
+- [ ] Read the branch in the browser (`jupyter-book start`, http://localhost:3000) and add comments as visible boxes (templates below).
+
+### Comment templates
+
+In a Markdown file (`.md`):
+
+````markdown
+```{admonition} Review (LJ)
+:class: warning
+Comment here.
+```
+````
+
+In a Markdown cell of a notebook (`.ipynb`), using colon fences:
+
+```markdown
+:::{admonition} Review (LJ)
+:class: warning
+Comment here.
+:::
+```
+
+The `:class:` line must come straight after the opening line, and the box must be closed with `:::`. Separate the box from the text around it with blank lines. A comment can also go in a new Markdown cell of its own, which is easy to delete later.
+
+### Checklist
+
+- [ ] Before meeting the author, list the comments:
+  `grep -rn "Review (LJ)" --include="*.md" --include="*.ipynb" .`
+- [ ] Go through the comments with the author in person.
+- [ ] Remove all `Review (LJ)` boxes before the branch is merged (the grep above should find nothing).
+
+## Aims and scope: discuss with Tom
+
+The synthesis chapter (and the book in general) names and places the deep learning methods (attention, GANs, normalising flows, diffusion and flow matching), but it doesn't explain them in depth. The short "Background" boxes say what each method does, not how it works. Readers are pointed to the original papers for the details. As a result, the book works more as an index of methods than as an implementation guide: it would not be possible to implement any of the TTS models from the book alone.
+
+This is not specific to synthesis (checked 2026-12-11), so it is **not** to be fixed in the current speech synthesis update:
+
+- `Modelling/Neural_networks.ipynb` covers MLPs, activations, CNNs and RNNs/LSTMs, but not attention, transformers, GANs, normalising flows or diffusion.
+- `Recognition/Speech_Recognition.md` describes end-to-end ASR (CTC, RNN-T, attention-based) in a few paragraphs, without the CTC loss, decoding or the attention mechanism in detail.
+- Enhancement mentions deep learning only briefly: the "Machine learning methods" section of `Enhancement/Noise_attenuation.ipynb` and a short GAN section in `Enhancement/Bandwidth_extension_BWE.ipynb`.
+- The exception is `Modelling/Self_supervised_learning.md`, which goes into more depth (prediction- and masking-based SSL, wav2vec).
+
+Questions to settle:
+
+- [ ] Is "index with references to the original papers" the intended level, or should the book also teach the methods?
+- [ ] If the methods should be taught: in the synthesis chapter, or once in the Modelling chapter (`Modelling/`), with links from the synthesis pages? Attention, GANs and diffusion/flows are also used in enhancement, recognition and coding.
+- [ ] Should there be runnable code (small notebooks) for the core ideas, e.g. attention alignment, a toy flow-matching model?
+- [ ] Depending on the answer, revisit the review comments on attention (`Synthesis/Neural_acoustic_models.ipynb`) and on the split between the acoustic models and large-scale pages.
+
+## Wrong labels on the previous/next buttons (on `main`, separate branch)
+
+Since the move to Jupyter Book 2 (commit `45c10ea`), the previous/next buttons show the title of the most recent external link in the table of contents as their label, for example "Videokymography (Wikipedia)" on every page from Speech analysis onwards. The theme treats `url:` entries in the `myst.yml` table of contents as section headings.
+
+- [ ] Move the 8 external `url:` entries out of the table of contents in `myst.yml` and into "Further reading" lists on their chapter pages.
+- [ ] Rebuild and check that the labels show the right section names.
+
+## Build documentation in `Preface/developers.md`
+
+- [ ] Replace `jupyter-book build .`, which looks like the Jupyter Book 1 command, with the Jupyter Book 2 commands: `jupyter-book start` (live preview) and `jupyter-book build --html` (static build into `_build/html`).
+- [ ] Say that Node.js is required, and that a plain build does not execute notebooks (`--execute` does).
+- [ ] Suggest a minimal environment for building, e.g.
+  `conda create -n itsp-book -c conda-forge python=3.12 nodejs`, then `pip install "jupyter-book>=2"`.
