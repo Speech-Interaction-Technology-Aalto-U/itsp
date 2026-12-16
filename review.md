@@ -2,7 +2,7 @@
 
 ## Summary of review comments
 
-Reviewer: LJ, 2026-12-11. The comments are `Review (LJ)` boxes in the pages themselves (15 boxes in 6 files); this is an overview, grouped by theme. Page names refer to the files in `Synthesis/` unless marked otherwise.
+Reviewer: LJ, 2026-12-11. The comments were written as `Review (LJ)` boxes in the pages (15 boxes in 5 files). Their full text is now in [Synthesis/review_comments.md](Synthesis/review_comments.md), and the boxes have been removed from the pages. This is an overview, grouped by theme. Page names refer to the files in `Synthesis/` unless marked otherwise.
 
 ### Structure and coverage
 
