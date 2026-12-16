@@ -10,7 +10,7 @@ Status: open. How each comment was handled is added below each comment as the re
 
 > Add conversational AI and speech interfaces with LLMs; this is a variant of the voice assistant line; people are using voice interfaces for coding agents
 
-**Handled:** not yet.
+**Handled:** Added conversational AI with LLMs, including voice interfaces to coding agents, to the list of applications in `Speech_Synthesis.md`, next to voice assistants, with a link to the outlook on speech language models.
 
 ## 2. `Speech_Synthesis.md`, section "The structure of a TTS system" (summary point 9)
 
@@ -22,7 +22,7 @@ Status: open. How each comment was handled is added below each comment as the re
 
 > Prosody prediction has mostly moved to neural models, but G2P and normalisation are still useful
 
-**Handled:** not yet.
+**Handled:** Rewrote the last paragraph of "Text analysis" in `Speech_Synthesis.md`: prosody prediction has mostly moved into the acoustic model, while text normalisation and grapheme-to-phoneme conversion are still useful as separate steps.
 
 ## 4. `Speech_Synthesis.md`, section "A short history" (summary point 10)
 
@@ -34,7 +34,7 @@ Status: open. How each comment was handled is added below each comment as the re
 
 > Modern evaluation tends to ask about human-likeness instead of naturalness.
 
-**Handled:** not yet.
+**Handled:** deferred to a later revision (decided by LJ, 2026-12-16). Human-likeness and naturalness are mostly meant to measure the same thing, but human-likeness is a more precise phrasing, as the definition of naturalness is vague. A literature search on recent work on evaluating speech synthesis is needed first, including the work of Jens Edlund (KTH) and the Nordic Parliament TTS collaboration (ICASSP 2026). See the to-do list in [review.md](../review.md).
 
 ## 6. `Synthesis/Neural_vocoders.ipynb`, section "Sound examples" (summary point 12)
 

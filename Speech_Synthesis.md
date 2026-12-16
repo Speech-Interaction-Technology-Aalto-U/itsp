@@ -5,6 +5,7 @@ Speech synthesis means producing speech with a computer. Most often, the input i
 
 - screen readers and other tools for people with visual impairments or reading difficulties,
 - voice assistants, navigation systems and other spoken interfaces,
+- conversational AI, where people talk with a large language model (LLM) by voice instead of typing, for example to ask questions or to give instructions to a coding agent (see the outlook on speech language models in [Large-scale and zero-shot synthesis](#content:zeroshotsynthesis)),
 - audiobooks, dubbing and speech-to-speech translation, and
 - *voice banking*, where people who are about to lose their voice, for example because of a disease, record their speech so that a synthesiser can later speak with their own voice.
 
@@ -38,7 +39,7 @@ Text analysis converts the input text into a representation that tells the later
 
 **Prosody prediction.** Finally, the system adds information that is not written in the text: where to pause, which syllables are stressed, which word is in focus, and how the intonation should go. For example, the system must tell questions from statements, and it must find the word that should be emphasised in each sentence.
 
-In classical systems, each of these tasks is a separate module, made with rules, dictionaries and small statistical models. In neural systems, much of this work moves into the acoustic model. Many end-to-end systems take characters or subword tokens as input and learn pronunciation and prosody from data. Even so, most practical systems still normalise the text first, and many still convert it to phonemes. Phonemes make it possible to fix the pronunciation of a single word, and they help when there is little training data, such as for languages with few speakers. Errors in text normalisation are still among the most common errors of modern systems.
+In classical systems, each of these tasks is a separate module, made with rules, dictionaries and small statistical models. In neural systems, the three tasks have developed differently. Prosody prediction has mostly moved into the acoustic model, which learns pauses, stress and intonation from the recordings themselves, without hand-made labels (see [Neural acoustic models](#content:neuralacousticmodels) and [Expressive and controllable synthesis](#content:controllablesynthesis)). Text normalisation and grapheme-to-phoneme conversion, in contrast, are still common as separate steps. Some end-to-end systems take characters or subword tokens as input and learn pronunciation from data, but most practical systems still normalise the text first, and many still convert it to phonemes. Phonemes make it possible to fix the pronunciation of a single word, and they help when there is little training data, such as for languages with few speakers. Errors in text normalisation are still among the most common errors of modern systems.
 
 ## A short history
 

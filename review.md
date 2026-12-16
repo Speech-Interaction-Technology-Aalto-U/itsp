@@ -85,6 +85,15 @@ Questions to settle:
 - [ ] Should there be runnable code (small notebooks) for the core ideas, e.g. attention alignment, a toy flow-matching model?
 - [ ] Depending on the answer, revisit the review comments on attention (`Synthesis/Neural_acoustic_models.ipynb`) and on the split between the acoustic models and large-scale pages.
 
+## Later revision: human-likeness in the evaluation of synthetic speech
+
+Deferred from the current speech synthesis update (decided 2026-12-16; review comment 5 in `Synthesis/review_comments.md`).
+
+Human-likeness and naturalness are mostly meant to measure the same thing, but "human-likeness" is the more precise phrasing; the definition of naturalness is vague.
+
+- [ ] Search the literature on recent work on evaluating speech synthesis, including the work of Jens Edlund (KTH) and our Nordic Parliament TTS collaboration (ICASSP 2026).
+- [ ] Then revise "What makes a good synthesiser?" and "Evaluating synthetic speech" in `Speech_Synthesis.md`, and possibly `Evaluation/Subjective_quality_evaluation.ipynb`.
+
 ## Wrong labels on the previous/next buttons (on `main`, separate branch)
 
 Since the move to Jupyter Book 2 (commit `45c10ea`), the previous/next buttons show the title of the most recent external link in the table of contents as their label, for example "Videokymography (Wikipedia)" on every page from Speech analysis onwards. The theme treats `url:` entries in the `myst.yml` table of contents as section headings.
