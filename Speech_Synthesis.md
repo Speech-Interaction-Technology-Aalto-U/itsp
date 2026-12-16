@@ -48,7 +48,7 @@ In classical systems, each of these tasks is a separate module, made with rules,
 ```{figure} Synthesis/attachments/synthesis_timeline.svg
 :name: fig:synthesis_timeline
 
-Approximate timeline of speech synthesis methods, with some milestones. Grey: methods based on rules or on joining recorded speech. Blue: statistical and neural models. Red: large-scale generative models.
+Approximate timeline of speech synthesis methods, with some milestones. The time axis is compressed before 2015, because most of the milestones are recent; the small ticks mark each year. Grey: methods based on rules or on joining recorded speech. Blue: statistical and neural models. Red: large-scale generative models.
 ```
 
 - **Formant and articulatory synthesis** generate speech from a model of speech production. Formant synthesisers control the resonances of the vocal tract with hand-made rules {cite}`klatt1980software`. The result is intelligible but sounds clearly artificial. Articulatory synthesis, which models the movements of the tongue, lips and other articulators, is still used in speech research.

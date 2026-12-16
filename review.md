@@ -91,7 +91,7 @@ Deferred from the current speech synthesis update (decided 2026-12-16; review co
 
 Human-likeness and naturalness are mostly meant to measure the same thing, but "human-likeness" is the more precise phrasing; the definition of naturalness is vague.
 
-- [ ] Search the literature on recent work on evaluating speech synthesis, including the work of Jens Edlund (KTH) and our Nordic Parliament TTS collaboration (ICASSP 2026).
+- [x] Search the literature on recent work on evaluating speech synthesis, including the work of Jens Edlund (KTH) and our Nordic Parliament TTS collaboration. Done 2026-12-16: see [review_evaluation_survey.md](review_evaluation_survey.md). Note: the Nord-Parl-TTS preprint is arXiv:2509.17988; it uses a human-likeness CMOS.
 - [ ] Then revise "What makes a good synthesiser?" and "Evaluating synthetic speech" in `Speech_Synthesis.md`, and possibly `Evaluation/Subjective_quality_evaluation.ipynb`.
 
 ## Wrong labels on the previous/next buttons (on `main`, separate branch)

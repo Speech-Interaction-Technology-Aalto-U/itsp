@@ -61,15 +61,17 @@ def pipelines():
         ("Codec language model\n(2023–)",
          [("Tokenisers:\ntext + voice prompt", LIGHT), ("Language\nmodel", BLUE),
           ("Codec\ndecoder", RED)],
-         ["tokens", "speech\ntokens"]),
+         ["tokens", "speech\ntokens"], "Text +\nspeech\nprompt"),
     ]
     fig, ax = plt.subplots(figsize=(12, 6.2))
     x_label, x_in, x_out = -0.2, 1.3, 12.0
-    for r, (name, blocks, data) in enumerate(rows):
+    for r, (name, blocks, data, *inp) in enumerate(rows):
         y = -1.25 * r
         ax.text(x_label, y, name, ha="right", va="center", fontsize=9.5,
                 fontweight="bold")
-        ax.text(x_in, y, "Text", ha="center", va="center", fontsize=9)
+        # The input is text, plus a recorded voice prompt for codec language models.
+        ax.text(x_in, y, inp[0] if inp else "Text", ha="center", va="center",
+                fontsize=9 if not inp else 8)
         n = len(blocks)
         # Spread blocks between the input and the output.
         span = x_out - x_in - 1.6
@@ -96,50 +98,74 @@ def pipelines():
 
 
 def timeline():
-    """Eras as horizontal bars, milestones as labelled ticks. Dates are approximate."""
+    """Eras as horizontal bars, milestones as labelled ticks. Dates are approximate.
+
+    The time axis is warped: it is compressed before 2015, because most of the
+    milestones are recent.
+    """
+    import numpy as np
+    # Piecewise linear warp: (year, position). Before 2000 a year takes 0.3
+    # units, 2000-2015 0.8 units and after 2015 2.2 units.
+    years = np.array([1950.0, 2000.0, 2015.0, 2030.0])
+    pos = np.concatenate([[0.0], np.cumsum(np.diff(years) * [0.3, 0.8, 2.2])])
+
+    def forward(x):
+        return np.interp(x, years, pos)
+
+    def inverse(x):
+        return np.interp(x, pos, years)
+
     eras = [
         ("Formant and articulatory synthesis", 1960, 2000, GREY),
         ("Diphone concatenation", 1985, 2000, GREY),
         ("Unit selection", 1996, 2018, GREY),
         ("HMM-based statistical parametric", 1999, 2017, BLUE),
-        ("Neural acoustic models and vocoders", 2016, 2026, BLUE),
-        ("Large-scale and zero-shot", 2023, 2026, RED),
+        ("Neural acoustic models and vocoders", 2016, 2026.9, BLUE),
+        ("Large-scale and zero-shot", 2023, 2026.9, RED),
     ]
     # (year, label, level): level staggers labels that are close in time.
+    # Labels are centred on their ticks.
     milestones = [
         (1980, "Klatt formant\nsynthesiser", 0),
-        (1996, "Unit selection\n(Hunt & Black)", 0),
+        (1996, "Unit selection\n(Hunt & Black)", 1),
         (2005, "First Blizzard\nChallenge", 0),
-        (2016, "WaveNet", 0),
-        (2018, "Tacotron 2", 1),
-        (2021, "VITS", 2),
-        (2023, "VALL-E", 3),
+        (2016.7, "WaveNet", 0),
+        (2018.0, "Tacotron 2", 1),
+        (2019.4, "FastSpeech", 2),
+        (2020.8, "HiFi-GAN", 0),
+        (2021.4, "VITS", 1),
+        (2023.0, "VALL-E", 2),
+        (2023.5, "Voicebox", 0),
+        (2024.8, "F5-TTS", 1),
     ]
     fig, ax = plt.subplots(figsize=(11, 5))
+    ax.set_xscale("function", functions=(forward, inverse))
     for k, (name, start, end, colour) in enumerate(eras):
         y = -k
         ax.barh(y, end - start, left=start, height=0.6, color=colour,
                 alpha=0.85, edgecolor="none")
-        if end - start > 14:
-            ax.text(start + 0.5, y, name, ha="left", va="center",
-                    fontsize=9, color="white")
+        if forward(end) - forward(start) > 12:
+            ax.text(inverse(forward(start) + 0.4), y, name, ha="left",
+                    va="center", fontsize=9, color="white")
         else:
-            ax.text(start - 0.5, y, name, ha="right", va="center",
-                    fontsize=9)
+            ax.text(inverse(forward(start) - 0.4), y, name, ha="right",
+                    va="center", fontsize=9)
     y_ms = 1.2
     for year, label, level in milestones:
-        top = y_ms + 0.05 + 0.4 * level
+        top = y_ms + 0.05 + 0.45 * level
         ax.plot([year, year], [y_ms - 0.25, top], color="#333333", lw=1)
-        ax.text(year, top + 0.1, label, ha="center" if level == 0 else "left",
-                va="bottom", fontsize=8)
+        ax.text(year, top + 0.1, label, ha="center", va="bottom", fontsize=8)
     ax.axhline(y_ms - 0.25, color="#333333", lw=1)
-    ax.set_xlim(1958, 2027)
+    ax.set_xlim(1958, 2027.5)
     ax.set_ylim(-len(eras) + 0.4, y_ms + 2.6)
     ax.set_yticks([])
     for side in ("left", "right", "top"):
         ax.spines[side].set_visible(False)
-    ax.set_xticks(range(1960, 2030, 10))
+    ax.set_xticks([1960, 1980, 2000, 2010, 2015, 2020, 2025])
+    # A minor tick for every year shows how the axis is compressed.
+    ax.set_xticks(range(1958, 2028), minor=True)
     ax.tick_params(axis="x", labelsize=9)
+    ax.tick_params(axis="x", which="minor", length=3, width=0.6)
     fig.tight_layout()
     out = os.path.join(OUT, "synthesis_timeline." + EXT)
     fig.savefig(out, bbox_inches="tight")

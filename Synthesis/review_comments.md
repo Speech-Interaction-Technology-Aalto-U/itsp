@@ -16,7 +16,7 @@ Status: open. How each comment was handled is added below each comment as the re
 
 > Codec language model has a voice prompt in the gray box, but no speech as input.
 
-**Handled:** not yet.
+**Handled:** `generate_synthesis_figures.py` / `synthesis_pipelines.svg`: the input of the codec language model row is now "Text + speech prompt".
 
 ## 3. `Speech_Synthesis.md`, section "Text analysis" (summary point 7)
 
@@ -28,7 +28,7 @@ Status: open. How each comment was handled is added below each comment as the re
 
 > Would a warped timeline work here? There are more events in recent history. Tacotron 2 should be centered on the tick
 
-**Handled:** not yet.
+**Handled:** `generate_synthesis_figures.py` / `synthesis_timeline.svg`: warped time axis (compressed before 2015), more recent milestones (FastSpeech, HiFi-GAN, Voicebox, F5-TTS), all labels centred on their ticks. The caption in `Speech_Synthesis.md` mentions the warped axis.
 
 ## 5. `Speech_Synthesis.md`, section "What makes a good synthesiser?" (summary point 8)
 
@@ -48,7 +48,7 @@ Status: open. How each comment was handled is added below each comment as the re
 
 > Explaining attention could have its own section. Tacotron-style single-head global cross attention illustrates the alignment problem and also helps understand attention itself.
 
-**Handled:** not yet.
+**Handled:** `Neural_acoustic_models.ipynb`: new subsection "Attention and alignment" under the sequence-to-sequence models, explaining Tacotron-style cross-attention (weights, context vector, query/key/value), the alignment matrix and how its failures cause skipped and repeated words, and location-sensitive and monotonic attention. The background box now only introduces encoders, decoders and transformers. Tacotron 2's postnet is also described there. (The broader question of how deeply the book should teach deep learning methods remains for the aims and scope discussion in `review.md`.)
 
 ## 8. `Synthesis/Neural_acoustic_models.ipynb`, section "Non-autoregressive models with explicit durations" (summary point 1)
 
@@ -56,7 +56,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > At the moment they are all on the page Large-scale and zero-shot synthesis. The split between the two pages looks chronological (before and after about 2023) rather than topical. Consider organising by model type: all acoustic model architectures here, including diffusion and flow matching, and the large-scale page about data scale, voice prompts and in-context learning, with links between the two.
 
-**Handled:** not yet.
+**Handled:** `Neural_acoustic_models.ipynb`: new section "Diffusion and flow-matching models" after the duration models, with the background box moved from the large-scale page, Grad-TTS and Matcha-TTS, and E2 TTS / F5-TTS as an architecture without a duration model. The page introduction now covers the whole range of architectures. On the large-scale page, the diffusion section now refers back to it and keeps NaturalSpeech 2 and 3, Voicebox, E2 TTS and F5-TTS. A full reorganisation of the large-scale page by data scale and prompting was not done.
 
 ## 9. `Synthesis/Neural_acoustic_models.ipynb`, section "Sound examples" (summary point 12)
 
@@ -70,13 +70,13 @@ Status: open. How each comment was handled is added below each comment as the re
 
 > First paragraph is a bit AI-written blog post style. Switch to more neutral scientific writing.
 
-**Handled:** not yet.
+**Handled:** `Large-scale_and_zero-shot_synthesis.ipynb`: rewrote the first paragraph in a more neutral style; "change" became "difference" in the following paragraphs.
 
 ## 11. `Synthesis/Large-scale_and_zero-shot_synthesis.ipynb`, section "Speech as tokens" (summary point 6)
 
 > Semantic tokens are based on masked token prediction in speech SSL model, not audio (acoustic) decoding. Context of a word defines its meaning, this is a fundamental concept in statistical natural language processing. Meaning is semantics and this is why the tokens are called semantic.
 
-**Handled:** not yet.
+**Handled:** `Large-scale_and_zero-shot_synthesis.ipynb`, "Speech as tokens": semantic tokens are now explained as clusters of SSL representations learned by masked prediction, with the name explained by the distributional view of meaning in statistical NLP, and a note that they are closer to phonetic units than to meanings.
 
 ## 12. `Synthesis/Large-scale_and_zero-shot_synthesis.ipynb`, section "Neural codec language models" (summary point 5)
 
@@ -84,7 +84,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > Streaming needs all codebooks of a frame to be generated before the next frame, e.g. with a delay pattern (MusicGen), a per-frame depth transformer (Moshi) or a single-codebook codec. Either qualify the claim and name such a model, or remove streaming from the VALL-E row of the table.
 
-**Handled:** not yet.
+**Handled:** `Large-scale_and_zero-shot_synthesis.ipynb`: the VALL-E paragraph now says that the NAR model runs one codebook per pass over the whole utterance and that the two models are trained separately. The strengths paragraph explains why VALL-E cannot stream and how streaming codec language models generate all codebooks of a frame first (MusicGen delay pattern, Moshi depth transformer; new references `copet2023musicgen`, `defossez2024moshi`). The comparison table is corrected. Facts checked against the VALL-E paper.
 
 ## 13. `Synthesis/Large-scale_and_zero-shot_synthesis.ipynb`, section "Hybrid and masked models" (summary point 2)
 
@@ -100,7 +100,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > How the stages are trained is worth explaining too. In VALL-E (and, as far as I know, Chatterbox and CosyVoice) the stages are trained separately, with teacher forcing: the second stage is trained on the ground-truth first-stage representation (true lower codebooks, true speech tokens), not on the output of the first stage. This is simple, but at generation time the second stage gets imperfect input that it never saw in training. Grad-TTS, Tacotron 2 and MELLE are instead trained jointly.
 
-**Handled:** not yet.
+**Handled:** `Large-scale_and_zero-shot_synthesis.ipynb`: "Hybrid and masked models" was split into a new section "Two-stage models" (label `content:twostagemodels`) and "Masked generative models". The new section covers the Tacotron 2 postnet, Grad-TTS, VALL-E, language model + flow matching (Seed-TTS, CosyVoice 2, Chatterbox), MELLE (new reference `meng2024melle`), and joint versus separate training. Facts checked against the papers and the Chatterbox code; claims about the training of CosyVoice and Chatterbox were left out because the sources do not state them. `Neural_acoustic_models.ipynb` links to the new section.
 
 ## 14. `Synthesis/Large-scale_and_zero-shot_synthesis.ipynb`, section "Sound examples" (summary point 12)
 
