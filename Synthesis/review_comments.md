@@ -34,7 +34,7 @@ Status: open. How each comment was handled is added below each comment as the re
 
 > Modern evaluation tends to ask about human-likeness instead of naturalness.
 
-**Handled:** deferred to a later revision (decided by LJ, 2026-12-16). Human-likeness and naturalness are mostly meant to measure the same thing, but human-likeness is a more precise phrasing, as the definition of naturalness is vague. A literature search on recent work on evaluating speech synthesis is needed first, including the work of Jens Edlund (KTH) and the Nordic Parliament TTS collaboration (ICASSP 2026). See the to-do list in [review.md](../review.md).
+**Handled:** `Speech_Synthesis.md`, section "What makes a good synthesiser?" and "Evaluating synthetic speech": the goal is now called *natural*, or *human-like*, and the evaluation section explains that naturalness is usually measured as human-likeness and that human-likeness and preference can diverge (Girard et al., arXiv:2611.16051, new bibliography entry `girard2026human`). The literature search also found Edlund's SSW10 paper (2019) on subjective human-likeness tests, which is not yet cited in the book because the full reference was not checked. The Nord-Parl-TTS paper (ICASSP 2026) is a dataset paper that uses objective ASR-based measures, so it is not cited as evidence for this point.
 
 ## 6. `Synthesis/Neural_vocoders.ipynb`, section "Sound examples" (summary point 12)
 
