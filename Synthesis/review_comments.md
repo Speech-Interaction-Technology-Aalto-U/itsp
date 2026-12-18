@@ -42,7 +42,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > This would give students a pointer to runnable code for each model. At the moment the details are only in `sounds/README.md` and `generate_sound_examples.py`. The README link on the page downloads the raw Markdown file, and the script is not linked from the pages at all.
 
-**Handled:** not yet.
+**Handled:** `Neural_vocoders.ipynb`: a table after the sound examples gives, for each file, the model (Hugging Face id as a link), the library call, and the link to `vocoders()` in `generate_sound_examples.py`.
 
 ## 7. `Synthesis/Neural_acoustic_models.ipynb`, section "From hidden Markov models to neural networks" (summary point 3)
 
@@ -64,7 +64,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > This would give students a pointer to runnable code for each model. At the moment the details are only in `sounds/README.md` and `generate_sound_examples.py`. The README link on the page downloads the raw Markdown file, and the script is not linked from the pages at all.
 
-**Handled:** not yet.
+**Handled:** `Neural_acoustic_models.ipynb`: a table after the sound examples gives the model and library call for Tacotron 2 (with its HiFi-GAN vocoder), FastSpeech 2 (with the `encode_text` arguments) and VITS, with a link to `acoustic()`.
 
 ## 10. `Synthesis/Large-scale_and_zero-shot_synthesis.ipynb`, section "Large-scale and zero-shot synthesis" (summary point 11)
 
@@ -108,7 +108,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > This would give students a pointer to runnable code for each model. At the moment the details are only in `sounds/README.md` and `generate_sound_examples.py`. The README link on the page downloads the raw Markdown file, and the script is not linked from the pages at all.
 
-**Handled:** not yet.
+**Handled:** `Large-scale_and_zero-shot_synthesis.ipynb`: a table after the sound examples gives the Chatterbox model (`ResembleAI/chatterbox`, chatterbox-tts 0.1.7), `ChatterboxTTS` and the generation settings (`exaggeration=0.5`, `cfg_weight=0.5`), with a link to `zeroshot()`.
 
 ## 15. `Synthesis/Expressive_and_controllable_synthesis.ipynb`, section "Control by reference audio" (summary point 12)
 
@@ -116,4 +116,4 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > This would give students a pointer to runnable code for each model. At the moment the details are only in `sounds/README.md` and `generate_sound_examples.py`. The README link on the page downloads the raw Markdown file, and the script is not linked from the pages at all.
 
-**Handled:** not yet.
+**Handled:** `Expressive_and_controllable_synthesis.ipynb`: tables after the sound examples give the Chatterbox settings for the ordinary and expressive files (`exaggeration=0.5, cfg_weight=0.5` and `exaggeration=1.0, cfg_weight=0.3`) and the FastSpeech 2 arguments `pace` and `pitch_rate` for each change, with links to `zeroshot()` and `control()`. The expressive file uses `cfg_weight=0.3`, which the review comment did not mention.
