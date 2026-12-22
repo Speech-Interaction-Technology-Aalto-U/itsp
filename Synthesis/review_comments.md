@@ -4,7 +4,7 @@ Review of the branch `speech-synthesis-update` by Lauri Juvela (LJ), December 20
 The comments were first written as `Review (LJ)` boxes in the pages. They were moved here, word for word, before the chapter was revised.
 The summary point numbers refer to the summary at the top of [review.md](../review.md).
 
-Status: all comments handled (comment 5 deferred to a later revision). How each comment was handled is given below it.
+Status: all comments handled. How each comment was handled is given below it.
 
 ## 1. `Speech_Synthesis.md`, section "Speech Synthesis" (summary point 4)
 
@@ -34,7 +34,7 @@ Status: all comments handled (comment 5 deferred to a later revision). How each 
 
 > Modern evaluation tends to ask about human-likeness instead of naturalness.
 
-**Handled:** deferred to a later revision (decided by LJ, 2026-12-16). Human-likeness and naturalness are mostly meant to measure the same thing, but human-likeness is a more precise phrasing, as the definition of naturalness is vague. A literature search on recent work on evaluating speech synthesis is needed first, including the work of Jens Edlund (KTH) and the Nordic Parliament TTS collaboration (ICASSP 2026). See the to-do list in [review.md](../review.md).
+**Handled:** `Speech_Synthesis.md`, section "What makes a good synthesiser?" and "Evaluating synthetic speech": the goal is now called *natural*, or *human-like*, and the evaluation section explains that naturalness is usually measured as human-likeness and that human-likeness and preference can diverge (Girard et al., arXiv:2611.16051, new bibliography entry `girard2026human`). A related review is Wagner, Beskow, Edlund et al., "Speech Synthesis Evaluation: State-of-the-Art Assessment and Suggestion for a Novel Research Program" (SSW10, 2019, doi:10.21437/SSW.2019-19), which surveys TTS evaluation and proposes a user-centred research program. It is not a human-likeness experiment. It is cited in the evaluation section for its argument that there is no stable gold standard for speech quality. The Nord-Parl-TTS paper (ICASSP 2026; arXiv:2509.17988) is a dataset paper. Besides objective measures (CER, speaker similarity), it reports a human-likeness CMOS against ground-truth recordings (see [review_evaluation_survey.md](../review_evaluation_survey.md)), so it could also be cited for this point; it is not cited yet (to discuss with Tom).
 
 ## 6. `Synthesis/Neural_vocoders.ipynb`, section "Sound examples" (summary point 12)
 

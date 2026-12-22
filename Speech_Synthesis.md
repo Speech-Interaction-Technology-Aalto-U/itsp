@@ -61,7 +61,7 @@ Approximate timeline of speech synthesis methods, with some milestones. The time
 
 The main goals of speech synthesis are speech that is
 
-- **natural**: it sounds like a human speaker,
+- **natural**, or *human-like*: it sounds like a human speaker,
 - **intelligible**: listeners understand every word,
 - **similar to a target speaker**, when the system should speak with a particular voice, and
 - **expressive and controllable**: it can use different speaking styles and emotions, and users can control them (see [Expressive and controllable synthesis](#content:controllablesynthesis)).
@@ -77,7 +77,9 @@ These goals often conflict. Large models sound better but are slower, and fast m
 
 ## Evaluating synthetic speech
 
-The quality of synthetic speech is best measured with [listening tests](#content:subjectiveevaluation). Listeners rate the naturalness of each sample on a scale from 1 to 5, and the average is the *mean opinion score* (MOS). In a comparison test (CMOS), listeners compare two versions of the same sentence. To measure speaker similarity, listeners rate how similar a sample is to a recording of the target speaker. Intelligibility can be tested by asking listeners to write down what they hear. Since 2005, the yearly Blizzard Challenge has compared systems built from the same data with the same listening test {cite}`black2005blizzard`. It has made it possible to follow the progress of the field over time {cite}`king2014measuring`.
+The quality of synthetic speech is best measured with [listening tests](#content:subjectiveevaluation). Listeners rate how natural, or human-like, each sample sounds on a scale from 1 to 5, and the average is the *mean opinion score* (MOS). In a comparison test (CMOS), listeners compare two versions of the same sentence. To measure speaker similarity, listeners rate how similar a sample is to a recording of the target speaker. Intelligibility can be tested by asking listeners to write down what they hear. Since 2005, the yearly Blizzard Challenge has compared systems built from the same data with the same listening test {cite}`black2005blizzard`. It has made it possible to follow the progress of the field over time {cite}`king2014measuring`.
+
+Most listening tests use *naturalness* to mean human-likeness, that is, how much the speech sounds like a human speaker. Human-likeness is not the same as preference, however. In a study of synthetic customer-service agents, listeners chose a synthetic voice over a human actor in 19% of human-likeness comparisons, but in 36% of preference comparisons, and the systems that ranked highest on one measure did not always rank highest on the other {cite}`girard2026human`. Human-likeness is therefore a useful but partial measure of how good a system is. A review of TTS evaluation argues that the usual listening tests can be misleading, because there is no stable gold standard for speech quality: the right reference depends on the application {cite}`wagner2019evaluation`.
 
 Listening tests are slow and expensive, so research papers also report [objective measures](#content:objectiveevaluation):
 
