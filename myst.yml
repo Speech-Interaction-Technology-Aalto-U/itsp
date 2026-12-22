@@ -130,14 +130,8 @@ project:
       children:
         - file: Introduction/Why_speech_processing.md
         - file: Introduction/Speech_production_and_acoustic_properties.ipynb
-        - url: https://en.wikipedia.org/wiki/Speech_perception
-          title: Speech perception (Wikipedia)
         - file: Introduction/Linguistic_structure_of_speech.md
-        - url: https://en.wikipedia.org/wiki/Speech-language_pathology
-          title: Speech-language pathology (Wikipedia)
         - file: Introduction/Applications_and_systems_structures.md
-        - url: http://pressbooks-dev.oer.hawaii.edu/messageprocessing/
-          title: Social and cognitive processes in human communication (external)
     - file: Representations/Representations.md
       children:
         - file: Representations/Waveform.ipynb
@@ -154,14 +148,9 @@ project:
         - file: Representations/Deltas_and_Delta-deltas.md
         - file: Representations/Pitch-Synchoronous_Overlap-Add_PSOLA.ipynb
         - file: Representations/Jitter_and_shimmer.md
-        - url: https://en.wikipedia.org/wiki/Crest_factor
     - file: Pre-processing.md
       children:
         - file: Preprocessing/Pre-emphasis.md
-        - url: https://en.wikipedia.org/wiki/Noise_gate
-          title: Noise gate (Wikipedia)
-        - url: https://en.wikipedia.org/wiki/Dynamic_range_compression
-          title: Dynamic Range Compression (Wikipedia)
     - file: Modelling_tools_in_speech_processing.md
       children:
         - file: Modelling/Source_modelling_and_perceptual_modelling.md
@@ -183,14 +172,7 @@ project:
         - file: Evaluation/Evaluation_in_the_product_life-cycle.md
     - file: Speech_analysis.md
       children:
-        - url: https://en.wikipedia.org/wiki/Voice_analysis
-          title: Voice and speech analysis (Wikipedia)
         - file: Analysis/Measurements_for_medical_applications.md
-          children:
-            - url: https://en.wikipedia.org/wiki/Electroglottograph
-              title: Electroglottography (Wikipedia)
-            - url: https://en.wikipedia.org/wiki/Videokymography
-              title: Videokymography (Wikipedia)
         - file: Analysis/Forensic_speaker_recognition.ipynb
     - file: Recognition_tasks_in_speech_processing.md
       children:

@@ -4,6 +4,8 @@
 
 Reviewer: LJ, 2026-12-11. The comments were written as `Review (LJ)` boxes in the pages (15 boxes in 5 files). Their full text is now in [Synthesis/review_comments.md](Synthesis/review_comments.md), and the boxes have been removed from the pages. This is an overview, grouped by theme. Page names refer to the files in `Synthesis/` unless marked otherwise.
 
+Status (2026-12-22): all 15 comments have been handled. How each was handled is noted under it in `review_comments.md`. Comment 5 (human-likeness) was done by Tom on 2026-12-18. Comments 6, 9, 14 and 15 (sound examples) were done twice in parallel, by Tom and by LJ. The merge kept LJ's version (a column in each table and a dropdown with the code) and took over Tom's note on `pace`.
+
 ### Structure and coverage
 
 1. **Organise the acoustic models by type, not by date.** The split between *Neural acoustic models* and *Large-scale and zero-shot synthesis* looks chronological (before and after about 2023). Diffusion and flow-matching acoustic models (Grad-TTS, Matcha-TTS, and F5-TTS / E2 TTS as an architecture) belong on *Neural acoustic models*; the large-scale page could focus on data scale, voice prompts and in-context learning. (*Neural acoustic models*, after "Non-autoregressive models with explicit durations")
@@ -30,13 +32,13 @@ Reviewer: LJ, 2026-12-11. The comments were written as `Review (LJ)` boxes in th
 
 ### To check before the meeting
 
-- The details on VALL-E, MELLE, Chatterbox and CosyVoice in comments 2 and 5 were written from memory; check them against the papers. MELLE is not yet in `references.bib`.
+- [x] The details on VALL-E, MELLE, Chatterbox and CosyVoice in comments 2 and 5 were written from memory; check them against the papers. MELLE is not yet in `references.bib`. Done: checked against the papers and the Chatterbox code during the revision. Claims about how CosyVoice and Chatterbox are trained were left out, as the sources do not state them. MELLE was added as `meng2024melle`.
 
 # To do
 
 ## Review of `speech-synthesis-update` (started 2026-12-11)
 
-- [ ] Read the branch in the browser (`jupyter-book start`, http://localhost:3000) and add comments as visible boxes (templates below).
+- [x] Read the branch in the browser (`jupyter-book start`, http://localhost:3000) and add comments as visible boxes (templates below).
 
 ### Comment templates
 
@@ -62,10 +64,10 @@ The `:class:` line must come straight after the opening line, and the box must b
 
 ### Checklist
 
-- [ ] Before meeting the author, list the comments:
+- [x] Before meeting the author, list the comments:
   `grep -rn "Review (LJ)" --include="*.md" --include="*.ipynb" .`
-- [ ] Go through the comments with the author in person.
-- [ ] Remove all `Review (LJ)` boxes before the branch is merged (the grep above should find nothing).
+- [x] Go through the comments with the author in person.
+- [x] Remove all `Review (LJ)` boxes before the branch is merged (the grep above should find nothing). Done: the grep now finds only `review.md` and `Synthesis/review_comments.md`, which quote the template.
 
 ## Aims and scope: discuss with Tom
 
@@ -87,19 +89,20 @@ Questions to settle:
 
 ## Later revision: human-likeness in the evaluation of synthetic speech
 
-Deferred from the current speech synthesis update (decided 2026-12-16; review comment 5 in `Synthesis/review_comments.md`).
+Deferred from the current speech synthesis update (decided 2026-12-16; review comment 5 in `Synthesis/review_comments.md`), but then done by Tom on 2026-12-18 on the same branch.
 
 Human-likeness and naturalness are mostly meant to measure the same thing, but "human-likeness" is the more precise phrasing; the definition of naturalness is vague.
 
 - [x] Search the literature on recent work on evaluating speech synthesis, including the work of Jens Edlund (KTH) and our Nordic Parliament TTS collaboration. Done 2026-12-16: see [review_evaluation_survey.md](review_evaluation_survey.md). Note: the Nord-Parl-TTS preprint is arXiv:2509.17988; it uses a human-likeness CMOS.
-- [ ] Then revise "What makes a good synthesiser?" and "Evaluating synthetic speech" in `Speech_Synthesis.md`, and possibly `Evaluation/Subjective_quality_evaluation.ipynb`.
+- [x] Then revise "What makes a good synthesiser?" and "Evaluating synthetic speech" in `Speech_Synthesis.md`, and possibly `Evaluation/Subjective_quality_evaluation.ipynb`. Done by Tom (commits `3ab40db`, `14876b3`, `eddfe0d`) in `Speech_Synthesis.md`, with new references `girard2026human` and Wagner et al. (SSW10, 2019). `Evaluation/Subjective_quality_evaluation.ipynb` was not changed.
+- [ ] Discuss with Tom: the note on comment 5 first said that Nord-Parl-TTS uses only objective measures and is therefore not cited. It does report a human-likeness CMOS (see above), so it could be cited in the evaluation section.
 
-## Wrong labels on the previous/next buttons (on `main`, separate branch)
+## Wrong labels on the previous/next buttons (fixed on `speech-synthesis-update`, 2026-12-22)
 
 Since the move to Jupyter Book 2 (commit `45c10ea`), the previous/next buttons show the title of the most recent external link in the table of contents as their label, for example "Videokymography (Wikipedia)" on every page from Speech analysis onwards. The theme treats `url:` entries in the `myst.yml` table of contents as section headings.
 
-- [ ] Move the 8 external `url:` entries out of the table of contents in `myst.yml` and into "Further reading" lists on their chapter pages.
-- [ ] Rebuild and check that the labels show the right section names.
+- [x] Move the 8 external `url:` entries out of the table of contents in `myst.yml` and into "Further reading" lists on their chapter pages. Done: there were 9 entries, as the Crest factor entry has no title, and all of them were removed. The pages `Introduction.md`, `Representations/Representations.md` and `Pre-processing.md` already link to theirs in the text. New "Further reading" sections were added to `Speech_analysis.md` (Voice and speech analysis) and `Analysis/Measurements_for_medical_applications.md` (Electroglottography, Videokymography). The fix was made on this branch, not on a separate branch from `main`.
+- [x] Rebuild and check that the labels show the right section names. Done: the navigation has no external entries any more, and the buttons show the neighbouring pages (e.g. "Statistical parametric speech synthesis" and "Neural acoustic models" on *Neural vocoders*). The group label above the buttons is now the book title.
 
 ## Build documentation in `Preface/developers.md`
 
