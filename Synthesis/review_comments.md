@@ -4,7 +4,7 @@ Review of the branch `speech-synthesis-update` by Lauri Juvela (LJ), December 20
 The comments were first written as `Review (LJ)` boxes in the pages. They were moved here, word for word, before the chapter was revised.
 The summary point numbers refer to the summary at the top of [review.md](../review.md).
 
-Status: open. How each comment was handled is added below each comment as the revisions are made.
+Status: all comments handled (comment 5 deferred to a later revision). How each comment was handled is given below it.
 
 ## 1. `Speech_Synthesis.md`, section "Speech Synthesis" (summary point 4)
 
@@ -42,7 +42,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > This would give students a pointer to runnable code for each model. At the moment the details are only in `sounds/README.md` and `generate_sound_examples.py`. The README link on the page downloads the raw Markdown file, and the script is not linked from the pages at all.
 
-**Handled:** not yet.
+**Handled:** `Neural_vocoders.ipynb`: new column "Model and code" with the library call and the linked Hugging Face model id (`librosa.griffinlim`, `pyworld.wav2world` / `pyworld.synthesize`, `speechbrain.inference.vocoders.HIFIGAN` with `speechbrain/tts-hifigan-libritts-22050Hz`, `vocos.Vocos` with `charactr/vocos-mel-24khz`) and a link to the VCTK corpus for the recording; dropdown with `vocoders()`. The licence link now points to `sounds/README.md` on GitHub (branch `main`), where it is shown as a page instead of downloading. A new Markdown cell after the table links to `generate_sound_examples.py` on GitHub, gives the command for the step, and shows the code of the function in a dropdown (`literalinclude` with `start-at`/`end-before`, so it follows the script). The table outputs were re-executed. The GitHub links only work after the branch is merged into `main`.
 
 ## 7. `Synthesis/Neural_acoustic_models.ipynb`, section "From hidden Markov models to neural networks" (summary point 3)
 
@@ -64,7 +64,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > This would give students a pointer to runnable code for each model. At the moment the details are only in `sounds/README.md` and `generate_sound_examples.py`. The README link on the page downloads the raw Markdown file, and the script is not linked from the pages at all.
 
-**Handled:** not yet.
+**Handled:** `Neural_acoustic_models.ipynb`: new column "Model and code" (SpeechBrain `Tacotron2` / `FastSpeech2` with the `speechbrain/tts-hifigan-ljspeech` vocoder, `transformers.VitsModel` with `kakao-enterprise/vits-ljs`); dropdown with `acoustic()` and its helper functions. The licence link now points to `sounds/README.md` on GitHub (branch `main`), where it is shown as a page instead of downloading. A new Markdown cell after the table links to `generate_sound_examples.py` on GitHub, gives the command for the step, and shows the code of the function in a dropdown (`literalinclude` with `start-at`/`end-before`, so it follows the script). The table outputs were re-executed. The GitHub links only work after the branch is merged into `main`.
 
 ## 10. `Synthesis/Large-scale_and_zero-shot_synthesis.ipynb`, section "Large-scale and zero-shot synthesis" (summary point 11)
 
@@ -108,7 +108,7 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > This would give students a pointer to runnable code for each model. At the moment the details are only in `sounds/README.md` and `generate_sound_examples.py`. The README link on the page downloads the raw Markdown file, and the script is not linked from the pages at all.
 
-**Handled:** not yet.
+**Handled:** `Large-scale_and_zero-shot_synthesis.ipynb`: new column "Model and code" with `chatterbox.tts.ChatterboxTTS`, `ResembleAI/chatterbox` and `exaggeration=0.5, cfg_weight=0.5`; the text gives the version chatterbox-tts 0.1.7; dropdown with `zeroshot()`. The licence link now points to `sounds/README.md` on GitHub (branch `main`), where it is shown as a page instead of downloading. A new Markdown cell after the table links to `generate_sound_examples.py` on GitHub, gives the command for the step, and shows the code of the function in a dropdown (`literalinclude` with `start-at`/`end-before`, so it follows the script). The table outputs were re-executed. The GitHub links only work after the branch is merged into `main`.
 
 ## 15. `Synthesis/Expressive_and_controllable_synthesis.ipynb`, section "Control by reference audio" (summary point 12)
 
@@ -116,4 +116,4 @@ Status: open. How each comment was handled is added below each comment as the re
 >
 > This would give students a pointer to runnable code for each model. At the moment the details are only in `sounds/README.md` and `generate_sound_examples.py`. The README link on the page downloads the raw Markdown file, and the script is not linked from the pages at all.
 
-**Handled:** not yet.
+**Handled:** `Expressive_and_controllable_synthesis.ipynb`: the Chatterbox table has a column "Model and code" with the settings; the expressive example also used `cfg_weight=0.3`, which the page and `sounds/README.md` did not say before, so both now give it. The FastSpeech 2 table has a column "Code" with the `encode_text` call (`pace`, `pitch_rate`), and the text above it names the SpeechBrain class and models. One dropdown with `control()`; the text says the Chatterbox examples come from `zeroshot()`. The licence link now points to `sounds/README.md` on GitHub (branch `main`), where it is shown as a page instead of downloading. A new Markdown cell after the table links to `generate_sound_examples.py` on GitHub, gives the command for the step, and shows the code of the function in a dropdown (`literalinclude` with `start-at`/`end-before`, so it follows the script). The table outputs were re-executed. The GitHub links only work after the branch is merged into `main`.

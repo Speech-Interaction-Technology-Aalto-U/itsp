@@ -44,7 +44,7 @@ The Chatterbox examples contain an inaudible watermark (Perth), which the model 
 | `control_fastspeech2_high.wav`, `_low.wav` | FastSpeech 2 with the pitch multiplied by 1.3 and 0.8. |
 | `zeroshot_chatterbox_p247.wav` | Chatterbox, voice prompt `vctk_p247_016_mic2.wav`. |
 | `zeroshot_chatterbox_p334.wav` | Chatterbox, voice prompt `vctk_p334_016_mic2.wav`. |
-| `control_chatterbox_p334_expressive.wav` | Chatterbox, prompt p334, with stronger expression (exaggeration 1.0 instead of 0.5). |
+| `control_chatterbox_p334_expressive.wav` | Chatterbox, prompt p334, with stronger expression (`exaggeration=1.0`, `cfg_weight=0.3` instead of 0.5 and 0.5). |
 
 ## Checks
 
