@@ -95,7 +95,8 @@ Human-likeness and naturalness are mostly meant to measure the same thing, but "
 
 - [x] Search the literature on recent work on evaluating speech synthesis, including the work of Jens Edlund (KTH) and our Nordic Parliament TTS collaboration. Done 2026-12-16: see [review_evaluation_survey.md](review_evaluation_survey.md). Note: the Nord-Parl-TTS preprint is arXiv:2509.17988; it uses a human-likeness CMOS.
 - [x] Then revise "What makes a good synthesiser?" and "Evaluating synthetic speech" in `Speech_Synthesis.md`, and possibly `Evaluation/Subjective_quality_evaluation.ipynb`. Done by Tom (commits `3ab40db`, `14876b3`, `eddfe0d`) in `Speech_Synthesis.md`, with new references `girard2026human` and Wagner et al. (SSW10, 2019). `Evaluation/Subjective_quality_evaluation.ipynb` was not changed.
-- [ ] Discuss with Tom: the note on comment 5 first said that Nord-Parl-TTS uses only objective measures and is therefore not cited. It does report a human-likeness CMOS (see above), so it could be cited in the evaluation section.
+- [x] Should Nord-Parl-TTS be cited in the evaluation section? Decided by LJ, 2026-12-22: no. Its listening test is an example of doing listening tests properly in the way Jens Edlund recommends (human-likeness CMOS against recordings), but evaluation is not the main point of the paper. Citing it alone would add nothing to the present short treatment.
+- [ ] Future revision: treat the evaluation of synthetic speech in more depth (e.g. human-likeness tests without rating scales, CMOS against recordings, the practices recommended by Edlund and colleagues). Nord-Parl-TTS can then be cited as an example of a well-designed listening test. Starting point: [review_evaluation_survey.md](review_evaluation_survey.md).
 
 ## Wrong labels on the previous/next buttons (fixed on `speech-synthesis-update`, 2026-12-22)
 
