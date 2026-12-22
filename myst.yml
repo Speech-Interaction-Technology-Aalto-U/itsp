@@ -11,7 +11,10 @@ project:
     - name: Esteban Gómez Mellado
     - name: Mariem Bouafif Mansali
     - name: Daniel Ramos
+    - name: Sudarsana Kadiri
+    - name: Paavo Alku
     - name: Mohammad Hassan Vali
+    - name: Lauri Juvela
   exclude:
     - _build
     - Thumbs.db
@@ -81,6 +84,11 @@ project:
         - file: Speech_Synthesis.md
         - file: Synthesis/Concatenative_speech_synthesis.md
         - file: Synthesis/Statistical_parametric_speech_synthesis.md
+        - file: Synthesis/Neural_vocoders.ipynb
+        - file: Synthesis/Neural_acoustic_models.ipynb
+        - file: Synthesis/Large-scale_and_zero-shot_synthesis.ipynb
+        - file: Synthesis/Expressive_and_controllable_synthesis.ipynb
+        - file: Synthesis/Data_for_speech_synthesis.md
         - file: Transmission_storage_and_telecommunication.md
         - file: Transmission/Design_goals.md
         - file: Transmission/Code-excited_linear_prediction_CELP.ipynb
@@ -122,14 +130,8 @@ project:
       children:
         - file: Introduction/Why_speech_processing.md
         - file: Introduction/Speech_production_and_acoustic_properties.ipynb
-        - url: https://en.wikipedia.org/wiki/Speech_perception
-          title: Speech perception (Wikipedia)
         - file: Introduction/Linguistic_structure_of_speech.md
-        - url: https://en.wikipedia.org/wiki/Speech-language_pathology
-          title: Speech-language pathology (Wikipedia)
         - file: Introduction/Applications_and_systems_structures.md
-        - url: http://pressbooks-dev.oer.hawaii.edu/messageprocessing/
-          title: Social and cognitive processes in human communication (external)
     - file: Representations/Representations.md
       children:
         - file: Representations/Waveform.ipynb
@@ -146,14 +148,9 @@ project:
         - file: Representations/Deltas_and_Delta-deltas.md
         - file: Representations/Pitch-Synchoronous_Overlap-Add_PSOLA.ipynb
         - file: Representations/Jitter_and_shimmer.md
-        - url: https://en.wikipedia.org/wiki/Crest_factor
     - file: Pre-processing.md
       children:
         - file: Preprocessing/Pre-emphasis.md
-        - url: https://en.wikipedia.org/wiki/Noise_gate
-          title: Noise gate (Wikipedia)
-        - url: https://en.wikipedia.org/wiki/Dynamic_range_compression
-          title: Dynamic Range Compression (Wikipedia)
     - file: Modelling_tools_in_speech_processing.md
       children:
         - file: Modelling/Source_modelling_and_perceptual_modelling.md
@@ -175,14 +172,7 @@ project:
         - file: Evaluation/Evaluation_in_the_product_life-cycle.md
     - file: Speech_analysis.md
       children:
-        - url: https://en.wikipedia.org/wiki/Voice_analysis
-          title: Voice and speech analysis (Wikipedia)
         - file: Analysis/Measurements_for_medical_applications.md
-          children:
-            - url: https://en.wikipedia.org/wiki/Electroglottograph
-              title: Electroglottography (Wikipedia)
-            - url: https://en.wikipedia.org/wiki/Videokymography
-              title: Videokymography (Wikipedia)
         - file: Analysis/Forensic_speaker_recognition.ipynb
     - file: Recognition_tasks_in_speech_processing.md
       children:
@@ -196,6 +186,11 @@ project:
       children:
         - file: Synthesis/Concatenative_speech_synthesis.md
         - file: Synthesis/Statistical_parametric_speech_synthesis.md
+        - file: Synthesis/Neural_vocoders.ipynb
+        - file: Synthesis/Neural_acoustic_models.ipynb
+        - file: Synthesis/Large-scale_and_zero-shot_synthesis.ipynb
+        - file: Synthesis/Expressive_and_controllable_synthesis.ipynb
+        - file: Synthesis/Data_for_speech_synthesis.md
     - file: Transmission_storage_and_telecommunication.md
       children:
         - file: Transmission/Design_goals.md

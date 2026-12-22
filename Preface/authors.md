@@ -15,3 +15,4 @@
 - [Sudarsana Kadiri](https://www.isi.edu/directory/skadiri/)
 - [Paavo Alku](https://research.aalto.fi/en/persons/paavo-alku)
 - [Mohammad Hassan Vali](https://research.aalto.fi/en/persons/mohammadhassan-vali)
+- [Lauri Juvela](https://research.aalto.fi/en/persons/lauri-juvela)

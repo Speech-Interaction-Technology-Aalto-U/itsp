@@ -6,3 +6,7 @@
 -   Inverse filtering for glottal activity
     estimation
 - [Forensic speaker recognition](#forensic-analysis)
+
+## Further reading
+
+- [Voice and speech analysis](https://en.wikipedia.org/wiki/Voice_analysis) (Wikipedia)
